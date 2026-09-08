@@ -187,8 +187,9 @@ const onCommit = (
   key: keyof UpsertMember,
   value: UpsertMember[keyof UpsertMember],
 ) => {
+  const updated_at = new Date().toISOString().split('T')[0];
   upsertMember(
-    { ...row, [key]: value },
+    { ...row, [key]: value, updated_at },
     {
       onError: (err) => {
         window.alert(

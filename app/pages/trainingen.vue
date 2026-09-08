@@ -1,150 +1,141 @@
 <script setup lang="ts">
 useHead({
-  title: "Judoclub Banzai - Trainingen & Lesuren",
+  title: 'Judoclub Banzai - Trainingen & Lesuren',
   meta: [
     {
-      name: "description",
+      name: 'description',
       content:
-        "Ontdek het trainingsschema van Judoclub Banzai in Gavere en Nazareth. Van kleuterjudo tot wedstrijdtraining: bekijk de lesuren, leeftijden en locaties. Maak kennis met onze gediplomeerde trainers en vind de training die bij jou past.",
+        'Ontdek het trainingsschema van Judoclub Banzai in Gavere en Nazareth. Van kleuterjudo tot wedstrijdtraining: bekijk de lesuren, leeftijden en locaties. Maak kennis met onze gediplomeerde trainers en vind de training die bij jou past.',
     },
     {
-      name: "keywords",
+      name: 'keywords',
       content:
-        "judo trainingen, judoles Gavere, judoles Nazareth, judo schema, kleuterjudo, jeugdjudo, wedstrijdtraining, judo volwassenen, judo club Banzai, judo trainers",
+        'judo trainingen, judoles Gavere, judoles Nazareth, judo schema, kleuterjudo, jeugdjudo, wedstrijdtraining, judo volwassenen, judo club Banzai, judo trainers',
     },
     {
-      property: "og:title",
-      content: "Judoclub Banzai - Trainingen & Lesuren",
+      property: 'og:title',
+      content: 'Judoclub Banzai - Trainingen & Lesuren',
     },
     {
-      property: "og:description",
+      property: 'og:description',
       content:
-        "Bekijk de trainingsuren van Judoclub Banzai in Gavere en Nazareth. Voor alle leeftijden en niveaus, onder begeleiding van ervaren trainers.",
+        'Bekijk de trainingsuren van Judoclub Banzai in Gavere en Nazareth. Voor alle leeftijden en niveaus, onder begeleiding van ervaren trainers.',
     },
     {
-      property: "og:type",
-      content: "website",
+      property: 'og:type',
+      content: 'website',
     },
     {
-      property: "og:image",
-      content: "/assets/images/judoclub-banzai-trainingszaal.jpg", // optioneel: voeg hier je social preview-afbeelding toe
+      property: 'og:image',
+      content: '/assets/images/judoclub-banzai-trainingszaal.jpg', // optioneel: voeg hier je social preview-afbeelding toe
     },
   ],
 });
 
-type BeltColors =
-  | "white"
-  | "yellow"
-  | "orange"
-  | "green"
-  | "blue"
-  | "brown"
-  | "black";
+type BeltColors = 'white' | 'yellow' | 'orange' | 'green' | 'blue' | 'brown' | 'black';
 type BeltStatus = Record<BeltColors, boolean>;
 type ScheduleRow = [string, number[], string[], string, string, BeltStatus];
 
 const trainerItems = [
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Raymond\n De Clercq",
-    subContent: "9e dan \n Trainer A \n Ere-Hoofdtrainer",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Raymond\n De Clercq',
+    subContent: '9e dan \n Trainer A \n Ere-Hoofdtrainer',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Amber\n Simoens",
-    subContent:
-      "1e dan \n Instructeur B \n Hoofdtrainer \n Coördinatie wedstrijden",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Amber\n Simoens',
+    subContent: '1e dan \n Instructeur B \n Hoofdtrainer \n Coördinatie wedstrijden',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Thibault\n Ledeganck",
-    subContent: "3e dan \n Trainer B \n Coördinatie volwassenen",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Thibault\n Ledeganck',
+    subContent: '3e dan \n Trainer B \n Coördinatie volwassenen',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Jasper\n Vandenheede",
-    subContent: "1e dan \n Initiator \n Coordinatie interclub",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Jasper\n Vandenheede',
+    subContent: '1e dan \n Initiator \n Coördinatie interclub',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Tim\n Van Glabeke",
-    subContent: "1e dan \n Initiater \n Coördinatie jeugd",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Tim\n Van Glabeke',
+    subContent: '1e dan \n Initiator \n Coördinatie jeugd',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Kristof\n Van Laere",
-    subContent:
-      "1e dan \n Initiator \n Coördinatie kleuters \n Jeugdsportbegeleider",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Kristof\n Van Laere',
+    subContent: '1e dan \n Initiator \n Coördinatie kleuters \n Jeugdsportbegeleider',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Dimitri\n Michiels",
-    subContent: "2e dan \n Instructeur B \n Coördinatie kata",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Dimitri\n Michiels',
+    subContent: '2e dan \n Instructeur B \n Coördinatie kata',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Philippe\n Rousseau",
-    subContent: "1e dan \n Initiator \n API contactpersoon",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Philippe\n Rousseau',
+    subContent: '1e dan \n Initiator \n API contactpersoon',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Ruth\n Schelstraete",
-    subContent: "1e dan \n Initiator \n API contactpersoon",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Ruth\n Schelstraete',
+    subContent: '1e dan \n Initiator \n API contactpersoon',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Edward\n Vermeersch",
-    subContent: "1e dan \n Initiator \n Provinciaal scheidsrechter",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Edward\n Vermeersch',
+    subContent: '1e dan \n Initiator \n Provinciaal scheidsrechter',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Hannes\n Vanluchene",
-    subContent: "1e dan \n Trainer",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Hannes\n Vanluchene',
+    subContent: '1e dan \n Trainer',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Brent\n Marysse",
-    subContent: "1e dan \n Aspirant Initiator",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Brent\n Marysse',
+    subContent: '1e dan \n Aspirant Initiator',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Frederic\n Vandenabeele",
-    subContent: "1e kyu \n Aspirant Initiator",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Frederic\n Vandenabeele',
+    subContent: '1e kyu \n Aspirant Initiator',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Tom\n Van Den Noortgaete",
-    subContent: "1e kyu \n Trainer jeugd",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Tom\n Van Den Noortgaete',
+    subContent: '1e kyu \n Trainer jeugd',
   },
   {
-    image: { src: "/assets/images/unknown.png" },
-    japText: "トレーナー",
-    title: "Tom\n Deneire",
-    subContent: "2e kyu \n Hulptrainer jeugd",
+    image: { src: '/assets/images/unknown.png' },
+    japText: 'トレーナー',
+    title: 'Tom\n Deneire',
+    subContent: '2e kyu \n Hulptrainer jeugd',
   },
 ];
 
 const scheduleData: ScheduleRow[] = [
   [
-    "Kleuters",
+    'Kleuters',
     [4, 5],
-    ["Zondag"],
-    "09u00 - 09u45",
-    "Gavere",
+    ['Zondag'],
+    '09u00 - 09u45',
+    'Gavere',
     {
       white: true,
       yellow: false,
@@ -156,11 +147,11 @@ const scheduleData: ScheduleRow[] = [
     },
   ],
   [
-    "Gezamenlijk",
+    'Gezamenlijk',
     [5, 99],
-    ["Zondag"],
-    "10u00 - 11u30",
-    "Gavere",
+    ['Zondag'],
+    '10u00 - 11u30',
+    'Gavere',
     {
       white: true,
       yellow: true,
@@ -172,11 +163,11 @@ const scheduleData: ScheduleRow[] = [
     },
   ],
   [
-    "Jeugd",
+    'Jeugd',
     [5, 12],
-    ["Maandag", "Donderdag"],
-    "18u30 - 19u30",
-    "Nazareth",
+    ['Maandag', 'Donderdag'],
+    '18u30 - 19u30',
+    'Nazareth',
     {
       white: true,
       yellow: true,
@@ -188,11 +179,11 @@ const scheduleData: ScheduleRow[] = [
     },
   ],
   [
-    "Volwassenen",
+    'Volwassenen',
     [12, 99],
-    ["Maandag", "Donderdag"],
-    "19u30 - 21u00",
-    "Nazareth",
+    ['Maandag', 'Donderdag'],
+    '19u30 - 21u00',
+    'Nazareth',
     {
       white: true,
       yellow: true,
@@ -204,11 +195,11 @@ const scheduleData: ScheduleRow[] = [
     },
   ],
   [
-    "Wedstrijd*",
+    'Wedstrijd*',
     [9, 99],
-    ["Woensdag"],
-    "18u00 - 19u30",
-    "Gavere",
+    ['Woensdag'],
+    '18u00 - 19u30',
+    'Gavere',
     {
       white: false,
       yellow: true,
@@ -222,27 +213,27 @@ const scheduleData: ScheduleRow[] = [
 ];
 
 const scheduleInfo = [
-  "Is de indeling in leeftijdsgroepen voor jouw gezin niet praktisch, contacteer ons dan om samen een gepaste oplossing te vinden. Opgegeven leeftijden zijn indicatief, overgang van de ene naar de andere groep is steeds bespreekbaar met de trainer.",
-  "*Wedstrijd trainingen zijn enkel op uitnodiging.",
+  'Is de indeling in leeftijdsgroepen voor jouw gezin niet praktisch, contacteer ons dan om samen een gepaste oplossing te vinden. Opgegeven leeftijden zijn indicatief, overgang van de ene naar de andere groep is steeds bespreekbaar met de trainer.',
+  '*Wedstrijd trainingen zijn enkel op uitnodiging.',
 ];
 
 const scheduleStyledInfo = [
   {
-    japText: "トドラー",
-    title: "Kleuterjudo",
+    japText: 'トドラー',
+    title: 'Kleuterjudo',
     content: `Laat uw zoon of dochter in de leeftijd van 4 tot 5 jaar kennismaken met kleuterjudo, een unieke mix van judo lichaamsvorming! In de kleuter judolessen staat plezier voorop. Veel oefeningen worden aangeboden in fantasievormen. Deze jonge judoka's leren de basis van het judospel op een voor hun aansprekende manier. Daarnaast worden hun lichamelijke en geestelijke ontwikkeling sterk gestimuleerd. Er is in de les veel aandacht voor oefeningen die coördinatie, snelheid, leren vallen en samenwerken bevorderen.`,
     right: false,
   },
   {
-    japText: "ラーレン",
-    title: "Volgende Gordel",
+    japText: 'ラーレン',
+    title: 'Volgende Gordel',
     content: `Ben jij klaar voor de volgende stap in jouw judotraject? Op deze pagina vind je alles wat je nodig hebt om je voor te bereiden op jouw volgende gordel: overzicht van de vereiste technieken, duidelijke uitleg en demonstraties om je examen met vertrouwen tegemoet te gaan. Klik hieronder en ontdek alle informatie die je helpt om sterker, vaardiger en met trots jouw nieuwe gordel te behalen!`,
     right: true,
   },
 ];
 
 const cta = () => {
-  navigateTo("/leerplan");
+  navigateTo('/leerplan');
 };
 </script>
 
@@ -287,8 +278,8 @@ const cta = () => {
       </div>
       <div class="trainers-api">
         <p>
-          Onze Club-API's (AanspreekPersoon Integriteit) zijn bereikbaar via
-          mail of telefoon. Discretie verzekerd.
+          Onze Club-API's (AanspreekPersoon Integriteit) zijn bereikbaar via mail of telefoon.
+          Discretie verzekerd.
         </p>
         <ul>
           <li>
@@ -296,9 +287,7 @@ const cta = () => {
             <ul>
               <li><a href="tel:0479 49 16 63">0479 49 16 63</a></li>
               <li>
-                <a href="mailto:ruth.schelstraete@gmail.com"
-                  >ruth.schelstraete@gmail.com</a
-                >
+                <a href="mailto:ruth.schelstraete@gmail.com">ruth.schelstraete@gmail.com</a>
               </li>
             </ul>
           </li>
@@ -307,9 +296,7 @@ const cta = () => {
             <ul>
               <li><a href="tel:0485 11 38 30">0485 11 38 30</a></li>
               <li>
-                <a href="mailto:philipperousseau59@gmail.com"
-                  >philipperousseau59@gmail.com</a
-                >
+                <a href="mailto:philipperousseau59@gmail.com">philipperousseau59@gmail.com</a>
               </li>
             </ul>
           </li>

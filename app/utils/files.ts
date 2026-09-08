@@ -37,7 +37,7 @@ export function downloadExcel<T extends Record<string, unknown>>(
   XLSX.writeFile(workbook, filename);
 }
 
-export async function convertToWebP(file: any, quality = 0.8): Promise<File> {
+export async function convertToWebP(file: File, quality = 0.8): Promise<File> {
   return new Promise((resolve, reject) => {
     if (!file.type.match(/image\/(png|jpeg|jpg)/)) {
       return reject(new Error('Unsupported file type'));

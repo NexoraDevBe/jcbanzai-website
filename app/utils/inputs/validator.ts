@@ -5,7 +5,8 @@ export const inputValidators: Partial<Record<InputType, (value: string) => boole
   [InputType.EMAIL]: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()),
   [InputType.PHONE]: (value) => {
     const cleaned = value.replace(/[^\d+]/g, '');
-    return /^(?:0\d{9}|\+32\d{9})$/.test(cleaned);
+    if (cleaned.startsWith('+')) return /^\+\d{8,15}$/.test(cleaned);
+    return /^\d{8,15}$/.test(cleaned);
   },
 };
 
