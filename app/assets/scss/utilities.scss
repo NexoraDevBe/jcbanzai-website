@@ -124,6 +124,10 @@
   -webkit-text-stroke-color: var(--accent);
 }
 
+.italic {
+  font-style: italic;
+}
+
 // SVG
 .fill-primary {
   fill: var(--primary);
