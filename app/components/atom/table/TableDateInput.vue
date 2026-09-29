@@ -36,7 +36,9 @@ const validate = (val: string) => {
   return true;
 };
 const handleKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Enter') props.value === localValue.value ? handleCancel() : handleCommit();
+  if (event.key === 'Enter')
+    if (props.value === localValue.value) handleCancel();
+    else handleCommit();
   if (event.key === 'Escape') handleCancel();
 };
 const handleCancel = () => {
@@ -59,22 +61,22 @@ const handleCommit = () => {
 <template>
   <input
     v-if="editing"
+    v-model="localValue"
+    v-focus
     class="dmsans-500"
     :class="[{ error: errorState }, props.className]"
-    v-model="localValue"
     type="date"
     :min="props.min"
     :max="props.max"
     @blur="handleCommit"
     @keydown="handleKeydown"
     @change="handleCommit"
-    v-focus
   />
   <AtomTableCell
     v-else
     :value="displayValue"
-    @click="startEdit(row, column)"
     :class="props.className"
+    @click="startEdit(row, column)"
   />
   <div v-if="loading" class="loadingState" />
 </template>

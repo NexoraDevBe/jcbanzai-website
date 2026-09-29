@@ -1,13 +1,14 @@
 import z from 'zod';
-import { PlanningType, PlanningTypeOrder } from '~/utils/enums/planning';
+import type { PlanningType } from '~/utils/enums/planning';
+import { PlanningTypeOrder } from '~/utils/enums/planning';
 
 export type Planning = {
   id: number;
   day: string;
   weekday: string;
   type: PlanningType;
-  beschikbaar: string[];
-  planning: string[];
+  beschikbaar: number[];
+  planning: number[];
   updated_at: string;
   created_at: string;
 };
@@ -31,8 +32,6 @@ export const get = async (body: GetPlanning): Promise<Plannings> => {
   const { data } = await supabase
     .from('Planning')
     .select('*')
-    // .order('day', { ascending: true })
-    // .order('type', { ascending: false })
     .gte('day', parsed.from)
     .lt('day', parsed.to)
     .overrideTypes<PlanningResponse[], { merge: false }>();

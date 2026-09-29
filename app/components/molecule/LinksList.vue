@@ -1,24 +1,24 @@
 <script setup lang="ts">
 interface Link {
-  text: string
-  href: string
-  external?: boolean
+  text: string;
+  href: string;
+  external?: boolean;
 }
 
 interface Props {
-  links: Link[]
+  links: Link[];
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
   <ul class="links-list">
     <AtomLinkItem
-        v-for="link in links"
-        :key="link.text"
-        :href="link.href"
-        :external="link.external"
+      v-for="link in links"
+      :key="link.text"
+      :href="link.href"
+      :external="link.external"
     >
       {{ link.text.replace('@', '&#8203;@') }}
     </AtomLinkItem>
@@ -31,7 +31,7 @@ defineProps<Props>()
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: .5rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;

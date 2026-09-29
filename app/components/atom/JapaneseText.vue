@@ -1,15 +1,18 @@
 <script setup lang="ts">
 interface Props {
-  vertical: boolean
-  size: number
-  outline: boolean
+  vertical: boolean;
+  size: number;
+  outline: boolean;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
-  <span aria-hidden="true" :class="[vertical ? 'vertical' : 'horizontal', 'size--' + size, outline ? 'outline' : 'fill']">
+  <span
+    aria-hidden="true"
+    :class="[vertical ? 'vertical' : 'horizontal', 'size--' + size, outline ? 'outline' : 'fill']"
+  >
     <slot></slot>
   </span>
 </template>
@@ -62,7 +65,7 @@ span {
     text-align: center;
     -webkit-text-stroke-color: var(--accent-40);
 
-    @media(prefers-color-scheme: dark) {
+    @media (prefers-color-scheme: dark) {
       -webkit-text-stroke-color: var(--accent-70);
     }
 

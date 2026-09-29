@@ -5,12 +5,11 @@ import { downloadExcel } from '~/utils/files';
 import { useMembers } from '~/composables/members/useMembers';
 import type { ColumnDef } from '~/components/molecule/table/Table.vue';
 import type { Member } from '~/utils/query/members/get';
-import { type UpsertMember } from '~/utils/query/members/upsert';
+import type { UpsertMember } from '~/utils/query/members/upsert';
 import { useMemberMutation } from '~/composables/members/useMemberMutation';
 import { InputType } from '~/utils/enums/inputs';
 import { Dojo, Geslacht, GeslachtLabel, Graad, GraadLabel } from '~/utils/enums/members';
 import { formatEnumToOptions } from '~/utils/inputs/formatter';
-import { useQuery } from '@tanstack/vue-query';
 
 definePageMeta({
   middleware: 'auth',
@@ -227,17 +226,17 @@ const onRemove = (id: number) => {
       >
         <AtomTableButton
           v-show="userStore.userRole === 'superadmin'"
-          @click="handleDownloadClick"
           :disabled="upsert.isPending.value"
+          @click="handleDownloadClick"
         >
           <IconDownload :size="16" :stroke-width="2" color="secondary" />
         </AtomTableButton>
         <AtomTableButton
-          @click="() => navigateTo('/dashboard/ledenlijst/create')"
           :disabled="upsert.isPending.value"
-          className="success"
+          class-name="success"
+          @click="() => navigateTo('/dashboard/ledenlijst/create')"
         >
-          <IconAddCross :size="16" :stroke-width="2" color="secondary" />
+          <IconAddCross :size="16" :stroke-width="2" color="light" />
           Toevoegen
         </AtomTableButton>
       </MoleculeTableActions>
@@ -245,7 +244,7 @@ const onRemove = (id: number) => {
       <MoleculeTable
         :columns="columns"
         :data="filteredData ?? []"
-        :isLoading="isLoading"
+        :is-loading="isLoading"
         storage-key="members-table"
         resizable
         reorderable
@@ -448,9 +447,9 @@ const onRemove = (id: number) => {
 
         <template #cell-actions="{ row, key }">
           <AtomTableDeleteButton
-            @delete="onRemove(row.id)"
             :row="{ ...row, actions: key }"
             :column="key"
+            @delete="onRemove(row.id)"
           />
         </template>
       </MoleculeTable>

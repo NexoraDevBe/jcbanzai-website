@@ -1,27 +1,27 @@
 <script setup lang="ts">
 interface InfoSection {
-  japText: string
-  title: string
-  content: string
-  right: boolean
+  japText: string;
+  title: string;
+  content: string;
+  right: boolean;
 }
 
 interface Props {
-  sections: InfoSection[]
+  sections: InfoSection[];
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
   <section class="info">
     <div class="paragraph-container">
       <MoleculeStyledParagraph
-          v-for="(section, index) in sections"
-          :key="index"
-          class="paragraph"
-          :right="section.right"
-          :max-width="'30rem'"
+        v-for="(section, index) in sections"
+        :key="index"
+        class="paragraph"
+        :right="section.right"
+        :max-width="'30rem'"
       >
         <template #styleElement>
           <AtomJapaneseText :vertical="true" :size="3" :outline="true">
@@ -46,7 +46,7 @@ defineProps<Props>()
 .info {
   display: flex;
   align-items: center;
-  margin: 0 calc(var(--page-margin)*2) 4rem;
+  margin: 0 calc(var(--page-margin) * 2) 4rem;
 
   .paragraph-container {
     display: flex;

@@ -2,7 +2,7 @@
 import { computed, reactive, ref, watch, type ComponentPublicInstance } from 'vue';
 import { useRafFn, useEventListener, useStorage, useMediaQuery } from '@vueuse/core';
 import { useVirtualizer } from '@tanstack/vue-virtual';
-import type { Option } from '../atom/table/TableSelect.vue';
+import type { Option } from '~/components/atom/table/TableMultiSelect.vue';
 
 export type ColumnDef<T> = {
   key: keyof T | 'actions';
@@ -19,9 +19,9 @@ export type ColumnDef<T> = {
 };
 
 type CellSlots<T> = {
-  [K in keyof T as `cell-${string & K}`]?: (props: { row: T; cell: T[K]; key: K }) => any;
+  [K in keyof T as `cell-${string & K}`]?: (props: { row: T; cell: T[K]; key: K }) => unknown;
 } & {
-  'cell-actions'?: (props: { row: T; key: 'actions' }) => any;
+  'cell-actions'?: (props: { row: T; key: 'actions' }) => unknown;
 };
 
 const props = withDefaults(
@@ -39,7 +39,7 @@ const props = withDefaults(
 
 defineSlots<
   CellSlots<T> & {
-    default?: (props: { row: T; column: ColumnDef<T> }) => any;
+    default?: (props: { row: T; column: ColumnDef<T> }) => unknown;
   }
 >();
 
@@ -80,7 +80,9 @@ watch(
 );
 
 function getCell(row: T, key: ColumnDef<T>['key']) {
-  return key in (row as object) ? (row as any)[key] : undefined;
+  if (!(key in row)) return undefined;
+
+  return row[key as keyof T];
 }
 
 function persist() {
@@ -293,10 +295,10 @@ function measureRow(el: Element | ComponentPublicInstance | null, index: number)
             :class="{ sticky: column.sticky }"
           >
             <slot
+              :key="column.key"
               :name="`cell-${String(column.key)}` as keyof CellSlots<T> & string"
               :row="item"
               :cell="getCell(item, column.key)"
-              :key="column.key"
             >
               {{ getCell(item, column.key) }}
             </slot>

@@ -1,42 +1,44 @@
 <script setup lang="ts">
 const props = defineProps<{
-  items: unknown[]
-  breakpoints?: { minWidth: number; columns: number }[]
-}>()
+  items: unknown[];
+  breakpoints?: { minWidth: number; columns: number }[];
+}>();
 
 const defaultBreakpoints = [
   { minWidth: 1280, columns: 4 },
   { minWidth: 1024, columns: 3 },
-  { minWidth: 640,  columns: 2 },
-  { minWidth: 0,    columns: 1 },
-]
+  { minWidth: 640, columns: 2 },
+  { minWidth: 0, columns: 1 },
+];
 
 const useColumns = (breakpoints: { minWidth: number; columns: number }[]) => {
-  const width = ref(import.meta.client ? window.innerWidth : 1280)
+  const width = ref(import.meta.client ? window.innerWidth : 1280);
 
-  const onResize = () => { width.value = window.innerWidth }
+  const onResize = () => {
+    width.value = window.innerWidth;
+  };
 
-  onMounted(() => window.addEventListener('resize', onResize))
-  onUnmounted(() => window.removeEventListener('resize', onResize))
+  onMounted(() => window.addEventListener('resize', onResize));
+  onUnmounted(() => window.removeEventListener('resize', onResize));
 
   return computed(() => {
     const match = [...breakpoints]
-        .sort((a, b) => b.minWidth - a.minWidth)
-        .find(bp => width.value >= bp.minWidth)
+      .sort((a, b) => b.minWidth - a.minWidth)
+      .find((bp) => width.value >= bp.minWidth);
 
-    return match?.columns ?? 1
-  })
-}
+    return match?.columns ?? 1;
+  });
+};
 
-const columns = useColumns(props.breakpoints ?? defaultBreakpoints)
+const columns = useColumns(props.breakpoints ?? defaultBreakpoints);
 
 const columnizedItems = computed(() => {
-  const cols: unknown[][] = Array.from({ length: columns.value }, () => [])
+  const cols: unknown[][] = Array.from({ length: columns.value }, () => []);
   props.items.forEach((item, index) => {
-    cols[index % columns.value]?.push(item)
-  })
-  return cols
-})
+    cols[index % columns.value]?.push(item);
+  });
+  return cols;
+});
 </script>
 
 <template>

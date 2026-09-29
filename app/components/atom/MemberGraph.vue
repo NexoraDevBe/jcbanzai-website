@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed } from 'vue';
 
 const props = defineProps<{
   data: { date: string; count: number }[];
-  mode?: "week" | "maand";
+  mode?: 'week' | 'maand';
 }>();
 
 const width = 240;
@@ -16,7 +16,7 @@ function formatLabel(dateKey: string): string {
   if (monthMatch) {
     const [, year, month] = monthMatch;
     const d = new Date(+year, +month - 1, 1);
-    return d.toLocaleDateString("en", { month: "short" });
+    return d.toLocaleDateString('en', { month: 'short' });
   }
   const weekMatch = dateKey.match(/^(\d{4})-W(\d{1,2})$/);
   if (weekMatch) {
@@ -29,15 +29,15 @@ function getWeekKey(date: Date): string {
   const firstDay = new Date(date.getFullYear(), 0, 1);
   const pastDays = (date.getTime() - firstDay.getTime()) / 86400000;
   const week = Math.ceil((pastDays + firstDay.getDay() + 1) / 7);
-  return `${date.getFullYear()}-W${String(week).padStart(2, "0")}`;
+  return `${date.getFullYear()}-W${String(week).padStart(2, '0')}`;
 }
 
 function getMonthKey(date: Date): string {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
 }
 
-function parseKeyToDate(key: string, mode?: "week" | "maand"): Date | null {
-  if (mode === "week") {
+function parseKeyToDate(key: string, mode?: 'week' | 'maand'): Date | null {
+  if (mode === 'week') {
     const match = key.match(/^(\d{4})-W(\d{1,2})$/);
     if (!match) return null;
     const [, year, week] = match;
@@ -72,8 +72,7 @@ const graphData = computed(() => {
   let current = firstDate;
   let safety = 0;
   while (safety < 1000) {
-    const key =
-      props.mode === "week" ? getWeekKey(current) : getMonthKey(current);
+    const key = props.mode === 'week' ? getWeekKey(current) : getMonthKey(current);
     filled.push({
       key,
       label: formatLabel(key),
@@ -81,7 +80,7 @@ const graphData = computed(() => {
     });
     if (key === lastKey) break;
     current =
-      props.mode === "week"
+      props.mode === 'week'
         ? new Date(current.getTime() + 7 * 86400000)
         : new Date(current.getFullYear(), current.getMonth() + 1, 1);
     safety++;
@@ -90,27 +89,19 @@ const graphData = computed(() => {
   return filled;
 });
 
-const maxCount = computed(() =>
-  Math.max(...graphData.value.map((d) => d.count), 1),
-);
+const maxCount = computed(() => Math.max(...graphData.value.map((d) => d.count), 1));
 
 const chartWidth = width - padding * 2;
 const chartHeight = height - padding - topMargin;
 
-const slotWidth = computed(
-  () => chartWidth / Math.max(graphData.value.length, 1),
-);
+const slotWidth = computed(() => chartWidth / Math.max(graphData.value.length, 1));
 
 const barWidth = computed(() => Math.min(slotWidth.value * 0.6, 26));
 
-const labelStep = computed(() =>
-  Math.max(1, Math.ceil(graphData.value.length / 6)),
-);
+const labelStep = computed(() => Math.max(1, Math.ceil(graphData.value.length / 6)));
 
 function barX(index: number) {
-  return (
-    padding + index * slotWidth.value + (slotWidth.value - barWidth.value) / 2
-  );
+  return padding + index * slotWidth.value + (slotWidth.value - barWidth.value) / 2;
 }
 function barY(count: number) {
   return height - padding - (count / maxCount.value) * chartHeight;
@@ -121,11 +112,7 @@ function barHeight(count: number) {
 </script>
 
 <template>
-  <svg
-    :viewBox="`0 0 ${width} ${height}`"
-    width="100%"
-    style="overflow: visible"
-  >
+  <svg :viewBox="`0 0 ${width} ${height}`" width="100%" style="overflow: visible">
     <text
       v-if="graphData.length === 0"
       :x="width / 2"
@@ -149,10 +136,8 @@ function barHeight(count: number) {
           :opacity="item.count === 0 ? 0.15 : 1"
         >
           <title>
-            {{ item.label }}: {{ item.count }} nieuw{{
-              item.count === 1 ? "" : "e"
-            }}
-            {{ item.count === 1 ? "lid" : "leden" }}
+            {{ item.label }}: {{ item.count }} nieuw{{ item.count === 1 ? '' : 'e' }}
+            {{ item.count === 1 ? 'lid' : 'leden' }}
           </title>
         </rect>
         <text

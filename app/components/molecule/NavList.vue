@@ -1,41 +1,33 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import {logout} from "~/utils/supabase";
+import { computed } from 'vue';
+import { useAuth } from '~/composables/auth/useAuth';
 
 interface NavItem {
-  to: string
-  label: string
-  external?: boolean
-  locked?: boolean
+  to: string;
+  label: string;
+  external?: boolean;
+  locked?: boolean;
 }
 
 interface Props {
-  items: NavItem[]
+  items: NavItem[];
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
-const visibleItems = computed(() =>
-    props.items.filter(item => !item.locked)
-)
-const route = useRoute()
-const store = useUserStore()
-const path = computed(() => route.path.split('/')[1])
+const visibleItems = computed(() => props.items.filter((item) => !item.locked));
+const route = useRoute();
+const path = computed(() => route.path.split('/')[1]);
+const { authUser, logout } = useAuth();
 </script>
 
 <template>
   <ul class="nav-list">
     <li v-for="item in visibleItems" :key="item.to">
-      <AtomNavLink
-          :to="item.to"
-          :label="item.label"
-          :external="item.external"
-      />
+      <AtomNavLink :to="item.to" :label="item.label" :external="item.external" />
     </li>
-    <li v-if="store.userData && path === 'dashboard'" @click="logout">
-      <span class="logout">
-        uitloggen
-      </span>
+    <li v-if="authUser && path === 'dashboard'" @click="logout">
+      <span class="logout"> uitloggen </span>
     </li>
   </ul>
 </template>
@@ -75,7 +67,7 @@ const path = computed(() => route.path.split('/')[1])
     &:has(.router-link-active) {
       &::before {
         $size: 2rem;
-        content: "";
+        content: '';
         display: block;
         position: absolute;
         top: 50%;
@@ -107,7 +99,7 @@ const path = computed(() => route.path.split('/')[1])
 
       &::before {
         $size: 2rem;
-        content: "";
+        content: '';
         display: block;
         position: absolute;
         top: 50%;
@@ -118,7 +110,7 @@ const path = computed(() => route.path.split('/')[1])
         border-radius: 50%;
         transform: translateX(-25%) translateY(-300%);
         z-index: -1;
-        transition: transform .3s ease-in-out;
+        transition: transform 0.3s ease-in-out;
       }
 
       &:has(.router-link-active) {

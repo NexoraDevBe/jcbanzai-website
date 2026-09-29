@@ -1,26 +1,24 @@
 <script setup lang="ts">
 interface Props {
-  src: string
-  alt: string
+  src: string;
+  alt: string;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
-  <img
-      :src="src"
-      :alt="alt"
-      class="sponsor-image"
-  />
+  <img :src="src" :alt="alt" class="sponsor-image" />
 </template>
 
 <style scoped lang="scss">
 .sponsor-image {
   height: 100%;
-  border-radius: .6rem;
-  opacity: .8;
+  border-radius: 0.6rem;
+  opacity: 0.8;
   filter: grayscale(100%);
-  transition: filter 300ms ease-in-out, opacity 300ms ease-in-out;
+  transition:
+    filter 300ms ease-in-out,
+    opacity 300ms ease-in-out;
 }
 </style>

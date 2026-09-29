@@ -3,13 +3,11 @@ definePageMeta({
   middleware: 'auth',
   requiredRole: 'superadmin',
   layout: 'dashboard',
-})
+});
 </script>
 
 <template>
-<h1>Only superadmins can view</h1>
+  <h1>Only superadmins can view</h1>
 </template>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

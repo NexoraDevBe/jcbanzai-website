@@ -18,7 +18,7 @@ interface Props {
   card: PropItems;
 }
 
-const props = defineProps<Props>();
+defineProps<Props>();
 </script>
 
 <template>

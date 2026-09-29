@@ -122,7 +122,7 @@ export const validatePhone = (
     return { isValid: true }; // Optional and empty
   }
 
-  const cleanPhone = value.replace(/[\s\-\.\/\(\)]/g, '');
+  const cleanPhone = value.replace(/[\s./()-]/g, '');
 
   let phoneRegex: RegExp;
   let errorMsg: string;

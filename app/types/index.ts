@@ -1,4 +1,4 @@
-import type { Session, User } from "@supabase/supabase-js";
+import type { Session, User } from '@supabase/supabase-js';
 
 interface Technique {
   name: string;
@@ -39,13 +39,7 @@ interface Member {
 interface Planning {
   id: number;
   day: string;
-  type:
-    | "jeugd"
-    | "volwassenen"
-    | "gezamenlijk"
-    | "wedstrijd"
-    | "kleuters"
-    | "geen-les";
+  type: 'jeugd' | 'volwassenen' | 'gezamenlijk' | 'wedstrijd' | 'kleuters' | 'geen-les';
   beschikbaar: string[];
   planning: string[];
   updated_at: string;
@@ -75,18 +69,18 @@ interface Column {
   key: string;
   label: string;
   type?:
-    | "text"
-    | "textarea"
-    | "checkbox"
-    | "date"
-    | "select"
-    | "array-text"
-    | "array-select"
-    | "array-select-horizontal"
-    | "readonly";
+    | 'text'
+    | 'textarea'
+    | 'checkbox'
+    | 'date'
+    | 'select'
+    | 'array-text'
+    | 'array-select'
+    | 'array-select-horizontal'
+    | 'readonly';
   options?: Array<{ value: string | number; label: string }>;
   className?: string;
-  disabled?: (row: any) => boolean;
+  disabled?: (row: unknown) => boolean;
   sticky?: boolean;
 }
 

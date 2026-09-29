@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   ssr: false,
   css: ['~/assets/scss/main.scss'],
+  experimental: { appManifest: false },
 
   app: {
     head: {
@@ -24,7 +25,7 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ['@nuxt/scripts', '@pinia/nuxt', '@peterbud/nuxt-query', '@vueuse/nuxt'],
+  modules: ['@nuxt/scripts', '@pinia/nuxt', '@vueuse/nuxt', '@nuxt/eslint'],
 
   pinia: {
     storesDirs: ['./stores/**'],

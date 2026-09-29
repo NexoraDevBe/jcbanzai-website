@@ -1,9 +1,9 @@
 <script setup lang="ts">
 interface Props {
-  companyDetails: string[]
+  companyDetails: string[];
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
@@ -20,7 +20,7 @@ defineProps<Props>()
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: .5rem;
+  gap: 0.5rem;
   width: 100%;
   margin: 0;
   padding: 0;

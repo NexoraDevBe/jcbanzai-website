@@ -1,25 +1,12 @@
 // @ts-check
+import withNuxt from "./.nuxt/eslint.config.mjs";
 
-import eslint from "@eslint/js";
-import { defineConfig } from "eslint/config";
-import tseslint from "typescript-eslint";
-import vue from "eslint-plugin-vue";
-import vueParser from "vue-eslint-parser";
-
-export default defineConfig(
-  { ignores: ["dist", ".output", ".nuxt", ".idea"] },
-
-  eslint.configs.recommended,
-  tseslint.configs.recommended,
-
-  {
-    files: ["**/*.vue"],
-    languageOptions: {
-      parser: vueParser,
-    },
-    plugins: {
-      vue,
-    },
-    rules: {},
+export default withNuxt({
+  ignores: ['dist', '.output', '.nuxt', '.idea'],
+  files: ['**/*.vue', '**/*.ts'],
+  rules: {
+    'no-console': 'warn',
+    'vue/no-multiple-template-root': 'off',
+    'vue/html-self-closing': 'off',
   },
-);
+});

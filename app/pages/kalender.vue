@@ -4,30 +4,33 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Bekijk de actuele kalender van Judoclub Banzai in Gavere en Nazareth. Blijf op de hoogte van alle trainingen, vakanties, tornooien en clubactiviteiten. Altijd up-to-date voor elke judoka en ouder.'
+      content:
+        'Bekijk de actuele kalender van Judoclub Banzai in Gavere en Nazareth. Blijf op de hoogte van alle trainingen, vakanties, tornooien en clubactiviteiten. Altijd up-to-date voor elke judoka en ouder.',
     },
     {
       name: 'keywords',
-      content: 'judo kalender, judoclub activiteiten, judo wedstrijden, judo tornooien, judo verlof, judo planning, Judoclub Banzai, judo Gavere, judo Nazareth'
+      content:
+        'judo kalender, judoclub activiteiten, judo wedstrijden, judo tornooien, judo verlof, judo planning, Judoclub Banzai, judo Gavere, judo Nazareth',
     },
     {
       property: 'og:title',
-      content: 'Judoclub Banzai - Kalender & Activiteiten'
+      content: 'Judoclub Banzai - Kalender & Activiteiten',
     },
     {
       property: 'og:description',
-      content: 'Ontdek de volledige kalender van Judoclub Banzai: wedstrijden, trainingen, vakanties en evenementen in Gavere en Nazareth.'
+      content:
+        'Ontdek de volledige kalender van Judoclub Banzai: wedstrijden, trainingen, vakanties en evenementen in Gavere en Nazareth.',
     },
     {
       property: 'og:type',
-      content: 'website'
+      content: 'website',
     },
     {
       property: 'og:image',
-      content: '/assets/images/judoclub-banzai-kalender.jpg' // optioneel: afbeelding voor social previews
-    }
+      content: '/assets/images/judoclub-banzai-kalender.jpg', // optioneel: afbeelding voor social previews
+    },
   ],
-})
+});
 </script>
 
 <template>
@@ -35,11 +38,15 @@ useHead({
     <h1>Kalender</h1>
     <section>
       <h2>Activiteiten & Verlof</h2>
-      <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSaLiJriQHBfC0TFtTONmcdcykK7SbRzZPInA17CaNrlKw1KyVAo0zdZABy4MAoF65SH2lX1eFoYjov/pubhtml?widget=false&amp;headers=false&amp;chrome=false"></iframe>
+      <iframe
+        src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSaLiJriQHBfC0TFtTONmcdcykK7SbRzZPInA17CaNrlKw1KyVAo0zdZABy4MAoF65SH2lX1eFoYjov/pubhtml?widget=false&amp;headers=false&amp;chrome=false"
+      ></iframe>
     </section>
     <section>
       <h2>Wedstrijden</h2>
-      <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTFOobc2INzEoLczfFF7bYISvShBWWrcyHTAl1lmeo321z_HYD866wao4CaHkSWo_BiqQ89-SScTKDf/pubhtml?widget=false&amp;headers=false&amp;chrome=false"></iframe>
+      <iframe
+        src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTFOobc2INzEoLczfFF7bYISvShBWWrcyHTAl1lmeo321z_HYD866wao4CaHkSWo_BiqQ89-SScTKDf/pubhtml?widget=false&amp;headers=false&amp;chrome=false"
+      ></iframe>
     </section>
   </main>
 </template>

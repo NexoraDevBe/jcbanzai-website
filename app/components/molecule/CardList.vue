@@ -1,37 +1,33 @@
 <script setup lang="ts">
-import { Convert } from "easy-currencies";
-
-const convert = await Convert().from("EUR").fetch();
-
 interface Image {
-  src: string
-  alt: string
+  src: string;
+  alt: string;
 }
 
 interface Card {
-  image?: Image
-  title?: string
-  starred?: boolean
-  japText?: string
-  price?: number
-  content?: string
-  subContent?: string
+  image?: Image;
+  title?: string;
+  starred?: boolean;
+  japText?: string;
+  price?: number;
+  content?: string;
+  subContent?: string;
 }
 
 interface Props {
-  cards: Card[]
+  cards: Card[];
 }
 
-const props = defineProps<Props>()
-const itemCount = ref<number>(props.cards.length)
+const props = defineProps<Props>();
+const itemCount = ref<number>(props.cards.length);
 </script>
 
 <template>
-<ul>
-  <li v-for="(card, idx) in cards" :key="idx">
-    <MoleculeCardItem :card="card"/>
-  </li>
-</ul>
+  <ul>
+    <li v-for="(card, idx) in cards" :key="idx">
+      <MoleculeCardItem :card="card" />
+    </li>
+  </ul>
 </template>
 
 <style scoped lang="scss">

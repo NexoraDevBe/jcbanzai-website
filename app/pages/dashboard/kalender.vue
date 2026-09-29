@@ -1,15 +1,10 @@
 <script setup lang="ts">
-
 definePageMeta({
   middleware: 'auth',
   layout: 'dashboard',
-})
+});
 </script>
 
-<template>
+<template></template>
 
-</template>
-
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

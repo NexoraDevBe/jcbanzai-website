@@ -1,7 +1,7 @@
 <script setup lang="ts">
 defineProps<{ variant: string; className?: string }>();
 
-export type BadgeVariants = 'default' | 'success' | 'warning' | 'danger';
+export type BadgeVariants = 'default' | 'success' | 'warning' | 'danger' | 'secondary';
 </script>
 <template>
   <div class="badge" :class="variant">
@@ -10,7 +10,6 @@ export type BadgeVariants = 'default' | 'success' | 'warning' | 'danger';
 </template>
 <style lang="scss" scoped>
 .badge {
-  // font-size: 0.8rem;
   padding: 0.1rem 0.4rem;
   border-radius: 100px;
   width: fit-content;
@@ -24,16 +23,35 @@ export type BadgeVariants = 'default' | 'success' | 'warning' | 'danger';
   &.success {
     background-color: var(--success);
     color: var(--light);
+
+    &.dashed {
+      padding: calc(0.1rem - 4px) 0.4rem;
+      background-color: var(--success-20);
+      border: 2px dashed var(--success);
+      color: var(--light);
+    }
   }
 
   &.warning {
     background-color: var(--warning);
     color: var(--dark);
+
+    &.dashed {
+      padding: calc(0.1rem - 4px) 0.4rem;
+      background-color: var(--warning-20);
+      border: 2px dashed var(--warning);
+      color: var(--secondary);
+    }
   }
 
   &.danger {
     background-color: var(--danger);
     color: var(--light);
+  }
+
+  &.secondary {
+    background-color: var(--secondary);
+    color: var(--primary);
   }
 
   // WEEKDAYS

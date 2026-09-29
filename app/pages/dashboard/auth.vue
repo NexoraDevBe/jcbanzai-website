@@ -1,67 +1,69 @@
 <script setup lang="ts">
-import { login, register } from "~/utils/supabase";
+import { useAuth } from '~/composables/auth/useAuth';
 
 definePageMeta({
+  middleware: 'auth',
   layout: 'dashboard',
-})
+});
 
-const email = ref<string>('')
-const password = ref<string>('')
-const confirmPassword = ref<string>('')
-const error = ref<string>('')
-const success = ref<string>('')
-const isRegistering = ref<boolean>(false)
+const { login, register } = useAuth();
+
+const email = ref<string>('');
+const password = ref<string>('');
+const confirmPassword = ref<string>('');
+const error = ref<string>('');
+const success = ref<string>('');
+const isRegistering = ref<boolean>(false);
 
 const signin = async () => {
-  const { data, error: authError } = await login(email.value, password.value)
-
-  if (authError) {
-    error.value = authError.message
-  } else {
-    navigateTo('/dashboard')
+  try {
+    await login(email.value, password.value);
+    navigateTo('/dashboard');
+  } catch (authError) {
+    error.value = authError.message;
   }
-}
+};
 
 const signup = async () => {
-  error.value = ''
-  success.value = ''
+  error.value = '';
+  success.value = '';
 
   if (password.value !== confirmPassword.value) {
-    error.value = 'Passwords do not match'
-    return
+    error.value = 'Passwords do not match';
+    return;
   }
 
-  const { data, error: authError } = await register(email.value, password.value)
+  await register(email.value, password.value);
 
-  if (authError) {
-    error.value = authError.message
-  } else {
-    if (data.user && !data.session) {
-      success.value = 'Registration successful! Please check your email to confirm your account.'
-    } else {
-      success.value = 'Registration successful!'
-      setTimeout(() => {
-        navigateTo('/dashboard')
-      }, 1500)
-    }
-  }
-}
+  // if (authError) {
+  //   error.value = authError.message;
+  // } else {
+  //   if (data.user && !data.session) {
+  //     success.value = 'Registration successful! Please check your email to confirm your account.';
+  //   } else {
+  //     success.value = 'Registration successful!';
+  //     setTimeout(() => {
+  //       navigateTo('/dashboard');
+  //     }, 1500);
+  //   }
+  // }
+};
 
 const handleSubmit = () => {
   if (isRegistering.value) {
-    signup()
+    signup();
   } else {
-    signin()
+    signin();
   }
-}
+};
 
 const toggleMode = () => {
-  isRegistering.value = !isRegistering.value
-  error.value = ''
-  success.value = ''
-  password.value = ''
-  confirmPassword.value = ''
-}
+  isRegistering.value = !isRegistering.value;
+  error.value = '';
+  success.value = '';
+  password.value = '';
+  confirmPassword.value = '';
+};
 </script>
 
 <template>
@@ -75,33 +77,28 @@ const toggleMode = () => {
       <form @submit.prevent="handleSubmit">
         <div class="form-group">
           <label for="email">E-mail</label>
-          <input
-              id="email"
-              v-model="email"
-              type="email"
-              required
-          />
+          <input id="email" v-model="email" type="email" required />
         </div>
 
         <div class="form-group">
           <label for="password">Wachtwoord</label>
           <input
-              id="password"
-              v-model="password"
-              type="password"
-              required
-              :minlength="isRegistering ? 8 : undefined"
+            id="password"
+            v-model="password"
+            type="password"
+            required
+            :minlength="isRegistering ? 8 : undefined"
           />
         </div>
 
         <div v-if="isRegistering" class="form-group">
           <label for="confirmPassword">Bevestig Wachtwoord</label>
           <input
-              id="confirmPassword"
-              v-model="confirmPassword"
-              type="password"
-              required
-              :minlength="isRegistering ? 8 : undefined"
+            id="confirmPassword"
+            v-model="confirmPassword"
+            type="password"
+            required
+            :minlength="isRegistering ? 8 : undefined"
           />
         </div>
 
@@ -112,8 +109,8 @@ const toggleMode = () => {
 
       <div class="toggle-mode">
         <p>
-          {{ isRegistering ? 'Heb je al een account?' : "Nog geen account?" }}
-          <button @click="toggleMode" class="link-btn">
+          {{ isRegistering ? 'Heb je al een account?' : 'Nog geen account?' }}
+          <button class="link-btn" @click="toggleMode">
             {{ isRegistering ? 'Inloggen' : 'Registreren' }}
           </button>
         </p>
@@ -150,7 +147,7 @@ const toggleMode = () => {
 
       .form-group {
         label {
-          margin: .4rem 0;
+          margin: 0.4rem 0;
         }
       }
 
@@ -160,12 +157,12 @@ const toggleMode = () => {
         gap: 1rem;
         width: fit-content;
         height: fit-content;
-        margin: .5rem auto;
+        margin: 0.5rem auto;
         padding: 0.5rem 2rem;
         border-radius: 5rem;
         background-color: var(--accent);
         color: var(--light);
-        font:inherit;
+        font: inherit;
         font-weight: 500;
         text-transform: uppercase;
         border: 2px solid var(--accent);
@@ -176,10 +173,11 @@ const toggleMode = () => {
       }
     }
 
-    .error-message, .success-message {
+    .error-message,
+    .success-message {
       text-align: center;
       width: 100%;
-      padding: .5rem 1rem;
+      padding: 0.5rem 1rem;
       border-radius: 0.5rem;
     }
 
@@ -210,12 +208,12 @@ const toggleMode = () => {
         text-decoration: none;
         cursor: pointer;
         text-transform: capitalize;
-        padding: .3rem;
-        margin: 0 .3rem;
+        padding: 0.3rem;
+        margin: 0 0.3rem;
 
         &::after {
           position: absolute;
-          content: "";
+          content: '';
           bottom: 1px;
           left: 0;
           display: block;

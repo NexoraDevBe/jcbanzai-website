@@ -1,3 +1,8 @@
+import { ref, computed, type Ref } from 'vue';
+import type { ColumnDef } from '~/components/molecule/table/Table.vue';
+import type { SortState, FilterState } from '~/utils/table/query';
+import { applySort, applyFilters, applySearch } from '~/utils/table/query';
+
 const loadingCell = ref<string | null>(null);
 const editingCell = ref<string | null>(null);
 
@@ -60,11 +65,6 @@ export type SortableColumn<T> = {
   label: string;
   direction?: SortDirection;
 };
-
-import { ref, computed, type Ref } from 'vue';
-import type { ColumnDef } from '~/components/molecule/table/Table.vue';
-import type { SortState, FilterState } from '~/utils/table/query';
-import { applySort, applyFilters, applySearch } from '~/utils/table/query';
 
 export function useTableQuery<T extends { id: number | string }>(
   data: Ref<T[]>,

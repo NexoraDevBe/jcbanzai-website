@@ -1,25 +1,22 @@
 <script setup lang="ts">
-import {useNewsStore} from "~/stores/news";
-import { useUserStore } from '~/stores/user'
-import type { Column } from '~/types'
-import {deleteNewspost} from "~/utils/supabase";
+import { useNewsStore } from '~/stores/news';
+import { useUserStore } from '~/stores/user';
+import type { Column } from '~/types';
+import { deleteNewspost } from '~/utils/supabase';
 
 definePageMeta({
   middleware: 'auth',
   layout: 'dashboard',
-})
+});
 
-const userStore = useUserStore()
-const newsStore = useNewsStore()
+const userStore = useUserStore();
+const newsStore = useNewsStore();
 
 onMounted(async () => {
-  await Promise.all([
-    newsStore.fetchNewsposts(),
-    newsStore.fetchFilterOptions(),
-  ])
-})
+  await Promise.all([newsStore.fetchNewsposts(), newsStore.fetchFilterOptions()]);
+});
 
-const disabled = computed(() => userStore.userRole === 'user')
+const disabled = computed(() => userStore.userRole === 'user');
 
 const columns: Column[] = [
   { key: 'id', label: 'ID', type: 'readonly', className: 'id', sticky: true },
@@ -30,25 +27,30 @@ const columns: Column[] = [
   { key: 'pinned', label: 'Vastgemaakt', type: 'checkbox', className: 'pinned' },
   { key: 'post', label: 'Is post', type: 'checkbox', className: 'post' },
   { key: 'alert', label: 'Is alert', type: 'checkbox', className: 'alert' },
-  { key: 'alert_start_date', label: 'Alert start datum', type: 'date', className: 'alert-start-date' },
+  {
+    key: 'alert_start_date',
+    label: 'Alert start datum',
+    type: 'date',
+    className: 'alert-start-date',
+  },
   { key: 'alert_end_date', label: 'Alert eind datum', type: 'date', className: 'alert-end-date' },
-]
+];
 
-const selectedRows = ref<number[]>([])
+const selectedRows = ref<number[]>([]);
 const handleEmitDelete = (rowId: number[]) => {
-  selectedRows.value = rowId
-}
+  selectedRows.value = rowId;
+};
 const handleDelete = async () => {
-  if (selectedRows.value.length <= 0) return
+  if (selectedRows.value.length <= 0) return;
   const answer = window.confirm(
-      `Ben je zeker dat je de rij(en) ${selectedRows.value} wilt verwijderen`
-  )
+    `Ben je zeker dat je de rij(en) ${selectedRows.value} wilt verwijderen`,
+  );
   if (answer) {
     for (const id of selectedRows.value) {
-      await newsStore.removeNewspost(id)
+      await newsStore.removeNewspost(id);
     }
   }
-}
+};
 </script>
 
 <template>
@@ -56,25 +58,29 @@ const handleDelete = async () => {
     <MoleculePageHeader title="Nieuws posts">
       <template #left-actions>
         <button
-            @click="newsStore.saveChanges"
-            class="warning"
-            :disabled="!newsStore.hasUnsavedChanges || newsStore.isSaving || disabled"
+          @click="newsStore.saveChanges"
+          class="warning"
+          :disabled="!newsStore.hasUnsavedChanges || newsStore.isSaving || disabled"
         >
-          {{ newsStore.isSaving ? 'Bezig...' : `Opslaan${newsStore.changedCount > 0 ? ` (${newsStore.changedCount})` : ''}` }}
+          {{
+            newsStore.isSaving
+              ? 'Bezig...'
+              : `Opslaan${newsStore.changedCount > 0 ? ` (${newsStore.changedCount})` : ''}`
+          }}
         </button>
       </template>
       <template #right-actions>
         <button
-            :disabled="disabled"
-            class="success"
-            @click="navigateTo('/dashboard/nieuws/create')"
+          :disabled="disabled"
+          class="success"
+          @click="navigateTo('/dashboard/nieuws/create')"
         >
           Toevoegen
         </button>
         <button
-            :disabled="disabled || selectedRows.length <= 0"
-            class="danger"
-            @click="handleDelete"
+          :disabled="disabled || selectedRows.length <= 0"
+          class="danger"
+          @click="handleDelete"
         >
           Verwijderen
         </button>
@@ -83,32 +89,32 @@ const handleDelete = async () => {
 
     <section class="data-table-container">
       <MoleculePaginationNav
-          :current-page="newsStore.currentPage"
-          :is-loading="newsStore.isLoading"
-          :total-count="newsStore.totalCount"
-          :total-pages="newsStore.totalPages"
-          @up="newsStore.setPage"
-          @down="newsStore.setPage"
+        :current-page="newsStore.currentPage"
+        :is-loading="newsStore.isLoading"
+        :total-count="newsStore.totalCount"
+        :total-pages="newsStore.totalPages"
+        @up="newsStore.setPage"
+        @down="newsStore.setPage"
       />
 
       <MoleculeDataTable
-          v-if="!newsStore.isLoading"
-          :columns="columns"
-          :data="newsStore.newsposts"
-          :filter-items="newsStore.filterItems"
-          :active-filters="newsStore.activeFilters"
-          :sort-key="newsStore.sortKey"
-          :sort-order="newsStore.sortOrder"
-          :changed-coords="newsStore.changedCoords"
-          :search-query="newsStore.searchQuery"
-          @sort="newsStore.setSort"
-          @search="newsStore.setSearch"
-          @filter="newsStore.setFilter"
-          @update="newsStore.updateNewspostField"
-          @delete="handleEmitDelete"
+        v-if="!newsStore.isLoading"
+        :columns="columns"
+        :data="newsStore.newsposts"
+        :filter-items="newsStore.filterItems"
+        :active-filters="newsStore.activeFilters"
+        :sort-key="newsStore.sortKey"
+        :sort-order="newsStore.sortOrder"
+        :changed-coords="newsStore.changedCoords"
+        :search-query="newsStore.searchQuery"
+        @sort="newsStore.setSort"
+        @search="newsStore.setSearch"
+        @filter="newsStore.setFilter"
+        @update="newsStore.updateNewspostField"
+        @delete="handleEmitDelete"
       />
       <div class="loading" v-else>
-        <AtomLoader/>
+        <AtomLoader />
       </div>
     </section>
   </main>

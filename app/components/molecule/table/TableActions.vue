@@ -32,6 +32,8 @@ const sortableColumns = computed(() => props.columns.filter(isDataColumn).filter
 
 <template>
   <div class="table-actions">
+    <slot name="left" />
+
     <AtomTableSearchField
       v-if="!hideSearch"
       v-model="search"

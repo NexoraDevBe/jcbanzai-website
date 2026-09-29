@@ -1,152 +1,182 @@
 <script setup lang="ts">
-import type {Column} from "~/types";
+import type { ColumnDef } from '~/components/molecule/table/Table.vue';
+import { useAuth } from '~/composables/auth/useAuth';
+import { usePlannings } from '~/composables/planning/usePlannings';
+import { useTrainers } from '~/composables/trainers/useTrainers';
+import { PlanningType, PlanningTypeLabel } from '~/utils/enums/planning';
+import { Role } from '~/utils/enums/roles';
+import { formatEnumToOptions } from '~/utils/inputs/formatter';
+import type { Planning } from '~/utils/query/plannings/get';
 
 definePageMeta({
   middleware: 'auth',
-  requiredRole: 'user',
+  requiredRole: Role.USER,
   layout: 'dashboard',
-})
-
-const planningStore = usePlanningStore()
-const trainersStore = useTrainersStore()
+});
 
 // Fetch planning on mount
-const now = new Date()
-const year = now.getFullYear()
-const month = now.getMonth() + 1
+const now = new Date();
+const year = now.getFullYear();
+const month = now.getMonth() + 1;
 
-const trainerOptions = computed(() => {
-  const mapped = trainersStore.trainerNames
-      .filter((trainer) => trainer.naam && trainer.voornaam)
-      .map((trainer) => {
-        if (trainer.naam && trainer.voornaam) {
-          const achternaam = trainer.naam.split(' ')
-              .map((deelnaam) => deelnaam.substring(0, 1))
-              .join('')
-          const naam = trainer.voornaam + ' ' + achternaam
+const selectedMonth = ref<string>(`${year}-${month.toString().padStart(2, '0')}`);
 
-          return {
-            value: naam,
-            label: naam,
-          }
-        }
-        return {
-          value: 'NA',
-          label: 'NA',
-        }
-      })
+const { isLoading, distinctMonthOptions, planningByMonth } = usePlannings();
+const { trainerNameById, trainerEmailById, options: trainerOptions } = useTrainers();
+const { authUser } = useAuth();
 
-  return [
-    ...mapped,
-    { value: '', label: ' ' }
-  ]
-})
+const safeData = computed(
+  () => planningByMonth.value.get(selectedMonth.value ?? `${year}-${month}`) ?? [],
+);
 
-const typeOptions = [
-  { value: 'jeugd', label: 'jeugd' },
-  { value: 'volwassenen', label: 'volwassenen' },
-  { value: 'wedstrijd', label: 'wedstrijd' },
-  { value: 'gezamenlijk', label: 'gezamenlijk' },
-  { value: 'kleuters', label: 'kleuters' },
-  { value: 'geen-les', label: 'geen les' },
-]
+const columns = computed<ColumnDef<Planning>[]>(() => [
+  {
+    key: 'weekday',
+    label: 'Dag',
+    filter: true,
+  },
+  {
+    key: 'day',
+    label: 'Datum',
+    type: 'date',
+    sticky: true,
+    filter: true,
+    sort: true,
+  },
+  {
+    key: 'type',
+    label: 'Type',
+    options: formatEnumToOptions(PlanningType, PlanningTypeLabel),
+    filter: true,
+    sort: true,
+  },
+  // {
+  //   key: 'planning',
+  //   label: 'Planning',
+  //   filter: true,
+  //   sort: true,
+  // },
+  {
+    key: 'beschikbaar',
+    label: 'Beschikbaar',
+    filter: true,
+    sort: true,
+  },
+]);
 
-const columns: Column[] = computed(() => [
-  { key: 'id', label: 'ID', type: 'readonly', className: 'dnone' },
-  { key: 'day', label: 'datum', type: 'readonly', className: 'datum' },
-  { key: 'type', label: 'type', type: 'readonly', options: typeOptions, className: 'type', disabled: () => true },
-  { key: 'planning', label: 'Planning', type: 'readonly', className: 'dnone', disabled: () => true },
-  { key: 'beschikbaar', label: 'Beschikbaar', type: 'array-select-horizontal', options: trainerOptions.value, className: 'beschikbaar' },
-]) as unknown as Column[]
+// const onCommit = (
+//   row: UpsertMember,
+//   key: keyof UpsertMember,
+//   value: UpsertMember[keyof UpsertMember],
+// ) => {
+//   const updated_at = new Date().toISOString().split('T')[0];
+//   upsertMember(
+//     { ...row, [key]: value, updated_at },
+//     {
+//       onError: (err) => {
+//         window.alert(
+//           'Opslaan mislukt, contacteer Laurens met deze melding: \n\nSave member data: \n' + err,
+//         );
+//       },
+//       onSettled: cancelLoading,
+//     },
+//   );
+// };
 
-// Fetch planning on mount
-onMounted(async () => {
-  await Promise.all([
-    trainersStore.fetchTrainerNames(),
-    planningStore.fetchDistinctMonths(),  // must come first (or in parallel)
-    planningStore.fetchFilterOptions(),
-  ])
-  // now distinctMonths is populated before we check it
-  await planningStore.fetchPlanningByMonth(year, month)
-})
-
-
-onBeforeRouteLeave((to, from, next) => {
-  if (planningStore.hasUnsavedChanges) {
-    const answer = window.confirm(
-        `Je hebt ${planningStore.changedCount} niet-opgeslagen wijzigingen. Weet je zeker dat je wilt vertrekken?`
-    )
-    if (answer) { planningStore.discardChanges(); next() }
-    else next(false)
-  } else next()
-})
+// onBeforeRouteLeave((to, from, next) => {
+//   if (planningStore.hasUnsavedChanges) {
+//     const answer = window.confirm(
+//       `Je hebt ${planningStore.changedCount} niet-opgeslagen wijzigingen. Weet je zeker dat je wilt vertrekken?`,
+//     );
+//     if (answer) {
+//       planningStore.discardChanges();
+//       next();
+//     } else next(false);
+//   } else next();
+// });
 </script>
 
 <template>
   <main id="beschikbaar-page">
-    <MoleculePageHeader title="Beschikbaarheden">
-      <template #left-actions>
-        <MoleculeSelectMonth :distinct-months="planningStore.distinctMonths" :limit-months="true" @selectedMonth="planningStore.fetchPlanningByMonth($event.year, $event.month)" />
-        <button
-            @click="planningStore.saveChanges"
-            class="warning"
-            :disabled="!planningStore.hasUnsavedChanges || planningStore.isSaving"
-        >
-          {{ planningStore.isSaving ? 'Bezig...' : `Opslaan${planningStore.changedCount > 0 ? ` (${planningStore.changedCount})` : ''}` }}
-        </button>
-      </template>
-      <template #right-actions>
-        <button
-            @click="navigateTo('/dashboard/planning')"
-            class="secondary"
-        >
-          Terug
-        </button>
-      </template>
-    </MoleculePageHeader>
-
     <section class="data-table-container">
-      <MoleculeDataTable
-          v-if="!planningStore.isLoading"
-          :columns="columns"
-          :data="planningStore.planning"
-          :filter-items="planningStore.filterItems"
-          :sort-key="planningStore.sortKey"
-          :sort-order="planningStore.sortOrder"
-          :changed-coords="planningStore.changedCoords"
-          @sort="planningStore.setSort"
-          @filter="planningStore.setFilter"
-          @update="planningStore.updatePlanningField"
-          @add-array-item="planningStore.addArrayItem"
-          @remove-array-item="planningStore.removeArrayItem"
-      />
-      <div v-else class="loading">
-        <AtomLoader/>
-      </div>
+      <MoleculeTableActions :columns="columns" :data="[]" hide-filter hide-search hide-sort>
+        <template #left>
+          <select v-model="selectedMonth" class="form-select mr-auto">
+            <option
+              v-for="dMonth in distinctMonthOptions"
+              :key="dMonth.value"
+              :value="dMonth.value"
+            >
+              {{ dMonth.label }}
+            </option>
+          </select>
+        </template>
+        <AtomTableButton
+          class-name="warning"
+          @click="() => navigateTo('/dashboard/planning/beschikbaarheden')"
+        >
+          Beschikbaarheden
+        </AtomTableButton>
+        <AtomTableButton class-name="ghost" @click="() => navigateTo('/dashboard/planning')">
+          Terug
+        </AtomTableButton>
+      </MoleculeTableActions>
+
+      <MoleculeTable
+        :columns="columns"
+        :data="safeData"
+        :is-loading="isLoading"
+        storage-key="plannings-table"
+        resizable
+        reorderable
+      >
+        <template #cell-weekday="{ cell }">
+          <AtomTableCell class-name="badge-wrapper">
+            <AtomBadge :variant="cell">
+              {{ cell }}
+            </AtomBadge>
+          </AtomTableCell>
+        </template>
+
+        <template #cell-day="{ cell }">
+          <AtomTableCell :value="formatDateTo(cell, 'MMD')" :badge="cell" />
+        </template>
+
+        <template #cell-beschikbaar="{ row, cell, key }">
+          <AtomTableMultiSelect :row="row" :column="key" :value="cell" :options="trainerOptions">
+            <template #default="{ value }">
+              <button class="button-wrapper" @click.stop="() => console.log('click')">
+                <AtomBadge variant="dashed warning"> Plaats mij </AtomBadge>
+              </button>
+              <AtomBadge
+                v-for="option in value"
+                :key="option"
+                :variant="
+                  trainerEmailById.get(option) === authUser?.email ? 'secondary' : 'default'
+                "
+              >
+                {{ trainerNameById.get(option) }}
+              </AtomBadge>
+            </template>
+          </AtomTableMultiSelect>
+        </template>
+      </MoleculeTable>
     </section>
   </main>
 </template>
 
 <style scoped lang="scss">
 #beschikbaar-page {
-  margin-bottom: var(--page-margin);
-
+  padding: 4rem 0 calc(var(--page-margin) / 2);
+  margin-bottom: 0;
+  height: 100dvh;
 
   .data-table-container {
-    position: relative;
-    overflow: scroll;
-    contain: layout style paint;
-    height: 80vh;
-
-    .loading {
-      width: 100%;
-      height: 100%;
-      font-size: 1.3rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: rgba(0, 0, 0, .1);
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 0;
+    height: 100%;
   }
 }
 </style>

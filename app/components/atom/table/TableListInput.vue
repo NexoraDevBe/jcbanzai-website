@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends { id: string | number }">
 import { vFocus } from '~/directives/vFocus';
-import { InputType } from '~/utils/enums/inputs';
+import type { InputType } from '~/utils/enums/inputs';
 import { formatByType } from '~/utils/inputs/formatter';
 import { validateByType } from '~/utils/inputs/validator';
 

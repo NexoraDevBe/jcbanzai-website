@@ -3,7 +3,7 @@ export function saveToLocalStorage(key: string, value: any): void {
 }
 
 export function loadFromLocalStorage(key: string): any {
-  return JSON.parse(localStorage.getItem(key) || "null");
+  return JSON.parse(localStorage.getItem(key) || 'null');
 }
 
 export function saveToSessionStorage(key: string, value: any): void {
@@ -11,5 +11,5 @@ export function saveToSessionStorage(key: string, value: any): void {
 }
 
 export function loadFromSessionStorage(key: string): any {
-  return JSON.parse(sessionStorage.getItem(key) || "null");
+  return JSON.parse(sessionStorage.getItem(key) || 'null');
 }

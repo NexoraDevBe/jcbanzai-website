@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/vue-query';
 import { api } from '~/utils/query';
 import type { Members } from '~/utils/query/members/get';
-import { QueryKey } from '~/utils/query/queryKey.enum';
+import { QueryKey } from '~/utils/query/queryKey';
 
 export const useMemberMutation = () => {
   const queryClient = useQueryClient();

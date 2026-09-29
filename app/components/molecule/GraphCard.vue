@@ -8,7 +8,7 @@ defineProps<{
   title: string;
   value: string | number;
   data: MonthlyCount[];
-  mode: "week" | "maand";
+  mode: 'week' | 'maand';
 }>();
 
 const emit = defineEmits<{
@@ -33,15 +33,15 @@ const emit = defineEmits<{
 <style lang="scss">
 .graph-card {
   background: var(--secondary-10);
-  padding: 1rem;
+  padding: 0.5rem;
   backdrop-filter: blur(4px);
   border-radius: 1rem;
 
   .card-header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 0.5rem;
-    padding: 0 0.5rem;
+    margin-bottom: 0.25rem;
+    padding: 0 0.25rem;
 
     h5 {
       font-size: 1.3rem;

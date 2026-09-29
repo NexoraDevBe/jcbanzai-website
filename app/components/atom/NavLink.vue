@@ -1,19 +1,15 @@
 <script setup lang="ts">
 interface Props {
-  to: string
-  label: string
-  external?: boolean
+  to: string;
+  label: string;
+  external?: boolean;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
-  <NuxtLink
-      :to="to"
-      :target="external ? '_blank' : undefined"
-      class="nav-link"
-  >
+  <NuxtLink :to="to" :target="external ? '_blank' : undefined" class="nav-link">
     {{ label }}
   </NuxtLink>
 </template>

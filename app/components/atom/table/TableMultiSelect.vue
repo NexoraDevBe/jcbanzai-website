@@ -1,19 +1,20 @@
-<script setup lang="ts" generic="T extends { id: string | number }">
-export type Option = { label: string; value: string };
-export type Options = Option[];
+<script setup lang="ts" generic="T extends { id: string | number }, V extends string | number">
+export type Option<V> = { label: string; value: V };
+export type Options<V> = Option<V>[];
 
 const props = defineProps<{
   row: T;
   column: keyof T;
-  value: string[];
-  options: Options;
+  value: V[];
+  options: Options<V>;
+  custom?: boolean;
 }>();
-const emit = defineEmits<{ commit: [string[]] }>();
+const emit = defineEmits<{ commit: [V[]] }>();
 const { isEditing, startEdit, cancelEdit, startLoading, isLoading } = useEditableCell<T>();
 const editing = computed(() => isEditing(props.row, props.column));
 const loading = computed(() => isLoading(props.row, props.column));
 
-const localValue = ref<string[]>([...props.value]);
+const localValue = ref<V[]>([...props.value]);
 const localLabel = computed(() =>
   props.options
     .filter((o) => props.value.includes(o.value))
@@ -59,7 +60,7 @@ const handleCancel = () => {
 };
 const handleCommit = () => {
   startLoading(props.row, props.column);
-  emit('commit', localValue.value);
+  emit('commit', localValue.value as V[]);
   cancelEdit();
 };
 </script>
@@ -67,18 +68,22 @@ const handleCommit = () => {
 <template>
   <div ref="rootRef">
     <AtomTableCell
-      :value="localLabel"
-      @click="startEdit(row, column)"
+      class-name="badge-wrapper"
       :class="editing ? 'fake-input' : ''"
-    />
+      @click="startEdit(row, column)"
+    >
+      <slot :value="localValue">
+        <span>{{ localLabel }}</span>
+      </slot>
+    </AtomTableCell>
     <ul v-if="editing" ref="listRef" class="dmsans-500" :class="dropUp ? 'above' : 'below'">
       <li v-for="option in props.options" :key="option.value">
         <label :for="option.value.toString()">
           <input
             :id="option.value.toString()"
+            v-model="localValue"
             type="checkbox"
             :value="option.value"
-            v-model="localValue"
           />
           {{ option.label }}
         </label>

@@ -1,26 +1,26 @@
 <script setup lang="ts">
 interface Sponsor {
-  path: string
-  link: string
-  name?: string
+  path: string;
+  link: string;
+  name?: string;
 }
 
 interface Props {
-  sponsor: Sponsor
+  sponsor: Sponsor;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
   <div class="sponsor-item">
     <AtomSponsorImage :src="sponsor.path" :alt="`${sponsor.name || 'Sponsor'} logo`" />
     <NuxtLink
-        :to="sponsor.link"
-        target="_blank"
-        external
-        class="sponsor-link"
-        :aria-label="`Visit ${sponsor.name || 'sponsor'} website`"
+      :to="sponsor.link"
+      target="_blank"
+      external
+      class="sponsor-link"
+      :aria-label="`Visit ${sponsor.name || 'sponsor'} website`"
     />
   </div>
 </template>
@@ -42,7 +42,7 @@ defineProps<Props>()
   .sponsor-link {
     position: absolute;
     inset: 0;
-    border-radius: .6rem;
+    border-radius: 0.6rem;
     z-index: 2;
     text-decoration: none;
   }

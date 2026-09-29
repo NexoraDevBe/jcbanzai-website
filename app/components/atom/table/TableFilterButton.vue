@@ -41,10 +41,15 @@ function toggleValue(key: keyof T, value: string) {
   const existing = next[key];
   const current = new Set(existing instanceof Set ? existing : []);
 
-  current.has(value) ? current.delete(value) : current.add(value);
+  if (current.has(value)) current.delete(value);
+  else current.add(value);
 
   if (current.size) next[key] = current;
-  else delete next[key];
+  else {
+    const { [key]: _value, ...withoutKey } = next;
+    emit('update:modelValue', withoutKey as FilterState<T>);
+    return;
+  }
 
   emit('update:modelValue', next);
 }
@@ -83,7 +88,11 @@ function updateDateRange(key: keyof T, patch: Partial<DateRangeValue>) {
   const merged = { ...dateRangeFor(key), ...patch };
 
   if (merged.from || merged.to) next[key] = merged;
-  else delete next[key];
+  else {
+    const { [key]: _, ...withoutKey } = next;
+    emit('update:modelValue', withoutKey as FilterState<T>);
+    return;
+  }
 
   emit('update:modelValue', next);
 }
@@ -98,7 +107,7 @@ function updateDateRange(key: keyof T, patch: Partial<DateRangeValue>) {
       :class="{ active: activeCount > 0 }"
       @click="open = !open"
     >
-      <IconFilter :size="16" :strokeWidth="2" />
+      <IconFilter :size="16" :stroke-width="2" />
       <span>Filteren</span>
       <span v-if="activeCount" class="badge">{{ activeCount }}</span>
     </button>

@@ -1,26 +1,26 @@
 <script setup lang="ts">
 interface Social {
-  name: string
-  href: string
+  name: string;
+  href: string;
 }
 
 interface Props {
-  socials: Social[]
+  socials: Social[];
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
   <ul class="socials-list">
     <li>
       <NuxtLink to="https://www.instagram.com/judoclubbanzai/" external>
-        <IconInstagramLogo :size="40" :stroke-width="1.5"/>
+        <IconInstagramLogo :size="40" :stroke-width="1.5" />
       </NuxtLink>
     </li>
     <li>
       <NuxtLink to="https://www.facebook.com/judoclubbanzai" external>
-        <IconFacebookLogo :size="40" :stroke-width="1.5"/>
+        <IconFacebookLogo :size="40" :stroke-width="1.5" />
       </NuxtLink>
     </li>
   </ul>
@@ -41,7 +41,7 @@ defineProps<Props>()
   .socials-list {
     display: flex;
     flex-direction: column;
-    gap: .2rem;
+    gap: 0.2rem;
   }
 }
 </style>

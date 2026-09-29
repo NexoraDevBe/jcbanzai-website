@@ -1,3 +1,3 @@
 export const useSupabase = () => {
-  return useNuxtApp().$supabase
-}
+  return useNuxtApp().$supabase;
+};

@@ -1,33 +1,31 @@
 <script setup lang="ts">
-const hovering = ref(false)
-
+const hovering = ref(false);
 
 const handleEnter = () => {
   if (!hovering.value) {
-    hovering.value = true
+    hovering.value = true;
   }
-}
+};
 
 const handleLeave = () => {
   if (hovering.value) {
-    hovering.value = false
+    hovering.value = false;
   }
-}
-
-
+};
 </script>
 
 <template>
   <div class="tooltip-container">
     <div v-show="hovering" class="tooltip">
-      <p>
-
-      </p>
+      <p></p>
     </div>
-    <div @mouseover="handleEnter" @mouseleave="handleLeave" aria-label="meer info icoon" class="tooltip-icon">
-      <span>
-        i
-      </span>
+    <div
+      @mouseover="handleEnter"
+      @mouseleave="handleLeave"
+      aria-label="meer info icoon"
+      class="tooltip-icon"
+    >
+      <span> i </span>
     </div>
   </div>
 </template>

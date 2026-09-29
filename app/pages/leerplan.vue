@@ -1,77 +1,82 @@
 <script setup lang="ts">
-import { getTechniques } from '~/utils/supabase'
-import type { Technique } from "~/types";
+import { getTechniques } from '~/utils/supabase';
+import type { Technique } from '~/types';
 
 useHead({
   title: 'Judoclub Banzai - Leerplan & Judo Technieken',
   meta: [
     {
       name: 'description',
-      content: 'Ontdek het leerplan en de judo-technieken van Judoclub Banzai. Filter op gordelkleur, categorie of naam en bekijk video’s van worpen, grepen en meer. Ideaal voor elke judoka die zijn kennis wil verdiepen.'
+      content:
+        'Ontdek het leerplan en de judo-technieken van Judoclub Banzai. Filter op gordelkleur, categorie of naam en bekijk video’s van worpen, grepen en meer. Ideaal voor elke judoka die zijn kennis wil verdiepen.',
     },
     {
       name: 'keywords',
-      content: 'judo technieken, leerplan, Judoclub Banzai, worpen, grepen, judo video’s, judo gordels, judo oefenen, judo leerplan, Gavere, Nazareth'
+      content:
+        'judo technieken, leerplan, Judoclub Banzai, worpen, grepen, judo video’s, judo gordels, judo oefenen, judo leerplan, Gavere, Nazareth',
     },
     {
       property: 'og:title',
-      content: 'Judoclub Banzai - Leerplan & Judo Technieken'
+      content: 'Judoclub Banzai - Leerplan & Judo Technieken',
     },
     {
       property: 'og:description',
-      content: 'Bekijk het volledige leerplan van Judoclub Banzai: technieken per gordel, categorie en met video-uitleg. Voor judoka’s van alle niveaus.'
+      content:
+        'Bekijk het volledige leerplan van Judoclub Banzai: technieken per gordel, categorie en met video-uitleg. Voor judoka’s van alle niveaus.',
     },
     {
       property: 'og:type',
-      content: 'website'
-    }
+      content: 'website',
+    },
   ],
-})
+});
 
 const techniques = ref<Technique[]>([]);
 const availableBelts = ref<string[]>(['yellow', 'orange', 'green', 'blue', 'brown', 'black']);
 const availableCategories = ref<string[]>([]);
-const selectedRecord = ref<Technique>()
-const beltFilter = ref<string>('')
-const categoryFilter = ref<string>('')
-const searchFilter = ref<string>('')
-const detailRef = ref<HTMLInputElement | null>(null)
+const selectedRecord = ref<Technique>();
+const beltFilter = ref<string>('');
+const categoryFilter = ref<string>('');
+const searchFilter = ref<string>('');
 
 function extractUniqueValues(techniques: Technique[]) {
-  return [...new Set(techniques.map(t => t.category))].filter(Boolean);
+  return [...new Set(techniques.map((t) => t.category))].filter(Boolean);
 }
 
 const getRecord = (id: number) => {
-  selectedRecord.value = techniques.value.find((value: any) => value.id === id)
-  const remInPixels = 64 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+  selectedRecord.value = techniques.value.find((value: Technique) => value.id === id);
+  const remInPixels = 64 * parseFloat(getComputedStyle(document.documentElement).fontSize);
   if (window.innerWidth < remInPixels) {
-    scrollTo(0, 0)
+    scrollTo(0, 0);
   }
-}
+};
 
 const filteredTechniques = computed(() => {
   return techniques.value.filter((t) => {
-    const matchesBelt = !beltFilter.value || t.belt === beltFilter.value
-    const matchesCategory = !categoryFilter.value || t.category === categoryFilter.value
-    const matchesSearch = !searchFilter.value.trim() || t.name.toLowerCase().search(searchFilter.value.trim().toLowerCase()) >= 0 || t.translation.toLowerCase().search(searchFilter.value.trim().toLowerCase()) >= 0
+    const matchesBelt = !beltFilter.value || t.belt === beltFilter.value;
+    const matchesCategory = !categoryFilter.value || t.category === categoryFilter.value;
+    const matchesSearch =
+      !searchFilter.value.trim() ||
+      t.name.toLowerCase().search(searchFilter.value.trim().toLowerCase()) >= 0 ||
+      t.translation.toLowerCase().search(searchFilter.value.trim().toLowerCase()) >= 0;
 
-    return matchesBelt && matchesCategory && matchesSearch
-  })
-})
+    return matchesBelt && matchesCategory && matchesSearch;
+  });
+});
 
 const filterRecordsBelt = (belt: string) => {
-  beltFilter.value = beltFilter.value === belt ? '' : belt
-}
+  beltFilter.value = beltFilter.value === belt ? '' : belt;
+};
 
 const filterRecordsCategory = (category: string) => {
-  categoryFilter.value = categoryFilter.value === category ? '' : category
-}
+  categoryFilter.value = categoryFilter.value === category ? '' : category;
+};
 
 onMounted(async () => {
-  techniques.value = await getTechniques()
-  getRecord(Math.ceil(Math.random() * techniques.value.length))
+  techniques.value = await getTechniques();
+  getRecord(Math.ceil(Math.random() * techniques.value.length));
   availableCategories.value = extractUniqueValues(techniques.value);
-})
+});
 </script>
 
 <template>
@@ -80,26 +85,61 @@ onMounted(async () => {
     <section>
       <div class="technique-form">
         <div class="belt-container">
-          <div v-for="b in availableBelts" @click="filterRecordsBelt(b)" :key="b" class="icon-wrapper" :class="{'active': b === beltFilter}">
-            <IconJudoBelt :size="24" :class-name="(b === '' ? 'fill-secondary-10' : 'fill-' + b)"/>
+          <div
+            v-for="b in availableBelts"
+            :key="b"
+            class="icon-wrapper"
+            :class="{ active: b === beltFilter }"
+            @click="filterRecordsBelt(b)"
+          >
+            <IconJudoBelt :size="24" :class-name="b === '' ? 'fill-secondary-10' : 'fill-' + b" />
           </div>
         </div>
         <div class="category-container">
-          <div v-for="c in availableCategories" @click="filterRecordsCategory(c)" :key="c" class="category-wrapper" :class="{'active': c === categoryFilter}">
+          <div
+            v-for="c in availableCategories"
+            :key="c"
+            class="category-wrapper"
+            :class="{ active: c === categoryFilter }"
+            @click="filterRecordsCategory(c)"
+          >
             <p>{{ c }}</p>
           </div>
         </div>
         <div class="search-container">
-          <input type="text" name="search" aria-placeholder="Zoek technieken" placeholder="Zoek technieken" v-model="searchFilter" id="search-input">
-          <button @click="() => {beltFilter = ''; categoryFilter = ''; searchFilter = ''}">
+          <input
+            id="search-input"
+            v-model="searchFilter"
+            type="text"
+            name="search"
+            aria-placeholder="Zoek technieken"
+            placeholder="Zoek technieken"
+          />
+          <button
+            @click="
+              () => {
+                beltFilter = '';
+                categoryFilter = '';
+                searchFilter = '';
+              }
+            "
+          >
             wis filters
           </button>
         </div>
       </div>
       <div class="technique-list">
-        <div class="technique-item" v-for="t in filteredTechniques" @click="getRecord(t.id)" :key="t.id">
+        <div
+          v-for="t in filteredTechniques"
+          :key="t.id"
+          class="technique-item"
+          @click="getRecord(t.id)"
+        >
           <div class="icon-wrapper">
-            <IconJudoBelt :size="36" :class-name="(t.belt === '' ? 'fill-secondary-10' : 'fill-' + t.belt)"/>
+            <IconJudoBelt
+              :size="36"
+              :class-name="t.belt === '' ? 'fill-secondary-10' : 'fill-' + t.belt"
+            />
           </div>
           <div class="title-wrapper">
             <h4>{{ t.name }}</h4>
@@ -109,11 +149,15 @@ onMounted(async () => {
       </div>
       <div class="technique-container">
         <article v-if="selectedRecord" class="technique-detail">
-          <ScriptYouTubePlayer :key="selectedRecord.id" class="video-player" :video-id="selectedRecord.video.replace('https://www.youtube.com/watch?v=', '')">
+          <ScriptYouTubePlayer
+            :key="selectedRecord.id"
+            class="video-player"
+            :video-id="selectedRecord.video.replace('https://www.youtube.com/watch?v=', '')"
+          >
             <template #awaitingLoad>
               <div class="play-button-wrapper">
                 <div class="play-button">
-                  <IconPlayTriangle :size="36"/>
+                  <IconPlayTriangle :size="36" />
                 </div>
               </div>
             </template>
@@ -121,7 +165,12 @@ onMounted(async () => {
           <div class="technique-detail-info">
             <div class="technique-detail-tags">
               <div class="icon-wrapper">
-                <IconJudoBelt :size="24" :class-name="(selectedRecord.belt === '' ? 'fill-secondary-10' : 'fill-' + selectedRecord.belt)"/>
+                <IconJudoBelt
+                  :size="24"
+                  :class-name="
+                    selectedRecord.belt === '' ? 'fill-secondary-10' : 'fill-' + selectedRecord.belt
+                  "
+                />
               </div>
               <p>{{ selectedRecord.category }}</p>
             </div>
@@ -151,7 +200,7 @@ onMounted(async () => {
 @mixin clickable-filter {
   cursor: pointer;
   background-color: var(--secondary-10);
-  border-radius: .6rem;
+  border-radius: 0.6rem;
 
   &.active {
     background-color: var(--secondary-40);
@@ -188,24 +237,24 @@ onMounted(async () => {
       .belt-container {
         @include flex-center;
         flex-wrap: wrap;
-        gap: .5rem;
+        gap: 0.5rem;
 
         .icon-wrapper {
           @include clickable-filter;
-          padding: .6rem;
+          padding: 0.6rem;
         }
       }
 
       .category-container {
         @include flex-center;
         flex-wrap: wrap;
-        gap: .5rem;
+        gap: 0.5rem;
 
         .category-wrapper {
           @include clickable-filter;
           width: fit-content;
           min-width: 5rem;
-          padding: .5rem 1rem;
+          padding: 0.5rem 1rem;
 
           p {
             text-align: center;
@@ -217,15 +266,16 @@ onMounted(async () => {
 
       .search-container {
         display: flex;
-        gap: .5rem;
+        gap: 0.5rem;
         width: 100%;
 
-        input, button {
-          padding: .5rem 1rem;
+        input,
+        button {
+          padding: 0.5rem 1rem;
           border: none;
           font-family: 'Rokkitt', Arial, serif;
           font-size: 1.2rem;
-          border-radius: .6rem;
+          border-radius: 0.6rem;
           color: var(--secondary);
         }
 
@@ -257,7 +307,7 @@ onMounted(async () => {
         display: flex;
         align-items: center;
         gap: 1rem;
-        padding: .8rem 1rem;
+        padding: 0.8rem 1rem;
         cursor: pointer;
 
         &:nth-of-type(even) {
@@ -301,23 +351,23 @@ onMounted(async () => {
 
         .video-player {
           width: 100%;
-          border-radius: .8rem;
+          border-radius: 0.8rem;
           overflow: hidden;
 
           .play-button-wrapper {
             @include flex-center;
             position: absolute;
             inset: 0;
-            backdrop-filter: brightness(.6);
+            backdrop-filter: brightness(0.6);
 
             .play-button {
               @include flex-center;
               background-color: var(--accent);
               border-radius: 1.2rem;
-              padding: .6rem;
+              padding: 0.6rem;
 
               svg {
-                margin-left: .1rem;
+                margin-left: 0.1rem;
               }
             }
           }
@@ -329,7 +379,8 @@ onMounted(async () => {
           gap: 1rem;
           padding: 1rem;
 
-          h3, p {
+          h3,
+          p {
             margin: 0;
           }
 

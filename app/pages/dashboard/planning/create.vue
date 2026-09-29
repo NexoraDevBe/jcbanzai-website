@@ -1,48 +1,28 @@
 <script setup lang="ts">
 import type { ColumnDef } from '~/components/molecule/table/Table.vue';
+import { useAuth } from '~/composables/auth/useAuth';
 import { usePlannings } from '~/composables/planning/usePlannings';
+import { useTrainers } from '~/composables/trainers/useTrainers';
 import { PlanningType, PlanningTypeLabel } from '~/utils/enums/planning';
 import { formatEnumToOptions } from '~/utils/inputs/formatter';
 import type { Planning } from '~/utils/query/plannings/get';
+import { Role } from '~/utils/enums/roles';
+
 definePageMeta({
   middleware: 'auth',
-  requiredRole: 'admin',
+  requiredRole: Role.ADMIN,
   layout: 'dashboard',
 });
 
-// Fetch planning on mount
 const now = new Date();
 const year = now.getFullYear();
 const month = now.getMonth() + 1;
 
-const trainerOptions = computed(() => {
-  const mapped = trainersStore.trainerNames
-    .filter((trainer) => trainer.naam && trainer.voornaam)
-    .map((trainer) => {
-      if (trainer.naam && trainer.voornaam) {
-        const lastnameCapital = trainer.naam
-          .split(' ')
-          .map((lastname) => lastname.substring(0, 1))
-          .join('');
-        const name = trainer.voornaam + ' ' + lastnameCapital;
-
-        return {
-          value: name,
-          label: name,
-        };
-      }
-      return {
-        value: 'NA',
-        label: 'NA',
-      };
-    });
-
-  return [...mapped, { value: '', label: ' ' }];
-});
-
 const selectedMonth = ref<string>(`${year}-${month.toString().padStart(2, '0')}`);
 
-const { data, isLoading, distinctMonthOptions, planningByMonth } = usePlannings();
+const { isLoading, distinctMonthOptions, planningByMonth } = usePlannings();
+const { trainerNameById, trainerEmailById, options: trainerOptions } = useTrainers();
+const { authUser } = useAuth();
 
 const safeData = computed(
   () => planningByMonth.value.get(selectedMonth.value ?? `${year}-${month}`) ?? [],
@@ -75,14 +55,13 @@ const columns = computed<ColumnDef<Planning>[]>(() => [
     filter: true,
     sort: true,
   },
-  // {
-  //   key: 'beschikbaar',
-  //   label: 'Beschikbaar',
-  //   filter: true,
-  //   sort: true,
-  // },
+  {
+    key: 'beschikbaar',
+    label: 'Beschikbaar',
+    filter: true,
+    sort: true,
+  },
 ]);
-const trainersStore = useTrainersStore();
 
 const allowedMonths = computed(() => {
   const generated = [...distinctMonthOptions.value.map((m) => m.value)];
@@ -112,51 +91,50 @@ const setCreateMonth = (year: number, month: number) => {
   cMonth.value = month;
   cYear.value = year;
 };
-
-const createMonth = async () => {
-  if (cMonth.value && cYear.value) {
-    await planningStore.fetchPlanningByMonth(cYear.value, cMonth.value);
-    await planningStore.fetchDistinctMonths();
-  }
-};
 </script>
 
 <template>
   <main id="planning-page">
-    <button @click="navigateTo('/dashboard/planning')" class="secondary">Terug</button>
     <section class="data-table-container">
-      <MoleculeTableActions :columns="columns" :data="[]" hideFilter hideSearch hideSort>
-        <select v-model="selectedMonth">
-          <option v-for="month in distinctMonthOptions" :key="month.value" :value="month.value">
-            {{ month.label }}
-          </option>
-        </select>
+      <MoleculeTableActions :columns="columns" :data="[]" hide-filter hide-search hide-sort>
+        <template #left>
+          <select v-model="selectedMonth" class="form-select mr-auto">
+            <option
+              v-for="dMonth in distinctMonthOptions"
+              :key="dMonth.value"
+              :value="dMonth.value"
+            >
+              {{ dMonth.label }}
+            </option>
+          </select>
+        </template>
         <AtomTableButton
+          class-name="danger"
           @click="() => navigateTo('/dashboard/planning/create')"
-          :disabled="false"
-          className="success"
         >
-          Planning
+          Genereren
         </AtomTableButton>
         <AtomTableButton
+          class-name="warning"
           @click="() => navigateTo('/dashboard/planning/beschikbaarheden')"
-          :disabled="false"
-          className="warning"
         >
           Beschikbaarheden
+        </AtomTableButton>
+        <AtomTableButton class-name="ghost" @click="() => navigateTo('/dashboard/planning')">
+          Terug
         </AtomTableButton>
       </MoleculeTableActions>
 
       <MoleculeTable
         :columns="columns"
         :data="safeData"
-        :isLoading="isLoading"
+        :is-loading="isLoading"
         storage-key="plannings-table"
         resizable
         reorderable
       >
         <template #cell-weekday="{ cell }">
-          <AtomTableCell className="badge-wrapper">
+          <AtomTableCell class-name="badge-wrapper">
             <AtomBadge :variant="cell">
               {{ cell }}
             </AtomBadge>
@@ -167,12 +145,36 @@ const createMonth = async () => {
           <AtomTableCell :value="formatDateTo(cell, 'MMD')" :badge="cell" />
         </template>
 
-        <template #cell-planning="{ cell }">
-          <AtomTableCell className="badge-wrapper">
-            <AtomBadge v-for="item in cell.filter(Boolean)" :key="item" variant="default">
-              {{ item }}
-            </AtomBadge>
-          </AtomTableCell>
+        <template #cell-planning="{ row, cell, key }">
+          <AtomTableMultiSelect :row="row" :column="key" :value="cell" :options="trainerOptions">
+            <template #default="{ value }">
+              <AtomBadge
+                v-for="option in value"
+                :key="option"
+                :variant="
+                  trainerEmailById.get(option) === authUser?.email ? 'secondary' : 'default'
+                "
+              >
+                {{ trainerNameById.get(option) }}
+              </AtomBadge>
+            </template>
+          </AtomTableMultiSelect>
+        </template>
+
+        <template #cell-beschikbaar="{ row, cell, key }">
+          <AtomTableMultiSelect :row="row" :column="key" :value="cell" :options="trainerOptions">
+            <template #default="{ value }">
+              <AtomBadge
+                v-for="option in value"
+                :key="option"
+                :variant="
+                  trainerEmailById.get(option) === authUser?.email ? 'secondary' : 'default'
+                "
+              >
+                {{ trainerNameById.get(option) }}
+              </AtomBadge>
+            </template>
+          </AtomTableMultiSelect>
         </template>
       </MoleculeTable>
     </section>
@@ -181,23 +183,16 @@ const createMonth = async () => {
 
 <style scoped lang="scss">
 #planning-page {
-  margin-bottom: var(--page-margin);
+  padding: 4rem 0 calc(var(--page-margin) / 2);
+  margin-bottom: 0;
+  height: 100dvh;
 
   .data-table-container {
-    position: relative;
-    overflow: scroll;
-    contain: layout style paint;
-    height: 80vh;
-
-    .loading {
-      width: 100%;
-      height: 100%;
-      font-size: 1.3rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: rgba(0, 0, 0, 0.1);
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 0;
+    height: 100%;
   }
 }
 </style>

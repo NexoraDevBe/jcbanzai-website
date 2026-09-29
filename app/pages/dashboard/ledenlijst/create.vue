@@ -156,7 +156,7 @@ const cancelDuplicate = () => {
             v-bind="nationaliteitAttrs"
             :class="{ error: errors.nationaliteit }"
           >
-            <option v-for="(c, key) in countries" :value="key" :key="key">
+            <option v-for="(c, key) in countries" :key="key" :value="key">
               {{ c.native }}
             </option>
           </select>
@@ -276,7 +276,7 @@ const cancelDuplicate = () => {
         <div class="form-group">
           <label for="graad">Graad</label>
           <select id="graad" v-model="graad" v-bind="graadAttrs" :class="{ error: errors.graad }">
-            <option v-for="key in Graad" :value="key" :key="key">
+            <option v-for="key in Graad" :key="key" :value="key">
               {{ GraadLabel[key] }}
             </option>
           </select>

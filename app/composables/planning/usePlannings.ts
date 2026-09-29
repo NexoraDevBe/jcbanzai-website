@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/vue-query';
 import { api } from '~/utils/query';
 import type { Plannings } from '~/utils/query/plannings/get';
-import { QueryKey } from '~/utils/query/queryKey.enum';
+import { QueryKey, type QueryKeyType } from '~/utils/query/queryKey';
 
 export type PlanningParams = {
   from: string | undefined;
@@ -16,7 +16,7 @@ export const usePlannings = (params?: PlanningParams) => {
   const year = now.getFullYear();
   const month = now.getMonth() + 1;
 
-  const { data, ...rest } = useQuery<Plannings, Error, Plannings, QueryKey[]>({
+  const { data, ...rest } = useQuery<Plannings, Error, Plannings, QueryKeyType[]>({
     queryKey: [QueryKey.PLANNINGS],
     queryFn: () =>
       api.plannings.get({
@@ -57,5 +57,9 @@ export const usePlannings = (params?: PlanningParams) => {
     return map;
   });
 
-  return { data, ...rest, planningByMonth, distinctMonthOptions };
+  const generate = (year: number, month: number) => {
+    api.plannings.generate.insert({ year, month });
+  };
+
+  return { data, ...rest, planningByMonth, distinctMonthOptions, generate };
 };

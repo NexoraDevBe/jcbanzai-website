@@ -1,14 +1,14 @@
-import { defineStore } from "pinia";
-import { ref, computed, shallowRef } from "vue";
+import { defineStore } from 'pinia';
+import { ref, computed, shallowRef } from 'vue';
 import {
   getMembers,
   getMemberFilterOptions,
   updateMember,
   type MemberQueryParams,
-} from "~/utils/supabase";
-import type { Member } from "~/types";
+} from '~/utils/supabase';
+import type { Member } from '~/types';
 
-export const useMembersStore = defineStore("members", () => {
+export const useMembersStore = defineStore('members', () => {
   // — Server state —
   const members = ref<Member[]>([]); // current page, as fetched
   const originalMembers = shallowRef<Member[]>([]); // snapshot for conflict detection
@@ -16,12 +16,12 @@ export const useMembersStore = defineStore("members", () => {
   const filterItems = ref<Record<string, any[]>>({}); // populated once
 
   // — Query params (these drive every fetch) —
-  const sortKey = ref("id");
-  const sortOrder = ref<"asc" | "desc">("desc");
+  const sortKey = ref('id');
+  const sortOrder = ref<'asc' | 'desc'>('desc');
   const activeFilters = ref<Record<string, any[]>>({});
   const currentPage = ref(1);
   const pageSize = ref(500);
-  const searchQuery = ref("");
+  const searchQuery = ref('');
 
   // — Edit tracking —
   const changedCoords = ref<{ rowId: number; field: string }[]>([]);
@@ -29,23 +29,15 @@ export const useMembersStore = defineStore("members", () => {
   const isSaving = ref(false);
 
   // — Derived —
-  const totalPages = computed(() =>
-    Math.ceil(totalCount.value / pageSize.value),
-  );
+  const totalPages = computed(() => Math.ceil(totalCount.value / pageSize.value));
   const hasUnsavedChanges = computed(() => changedCoords.value.length > 0);
-  const changedCount = computed(
-    () => new Set(changedCoords.value.map((c) => c.rowId)).size,
-  );
+  const changedCount = computed(() => new Set(changedCoords.value.map((c) => c.rowId)).size);
   const hasActiveFilters = computed(() =>
     Object.values(activeFilters.value).some((arr) => arr.length > 0),
   );
 
-  const membersMap = computed(
-    () => new Map(members.value.map((m) => [m.id, m])),
-  );
-  const originalMembersMap = computed(
-    () => new Map(originalMembers.value.map((m) => [m.id, m])),
-  );
+  const membersMap = computed(() => new Map(members.value.map((m) => [m.id, m])));
+  const originalMembersMap = computed(() => new Map(originalMembers.value.map((m) => [m.id, m])));
 
   const changedMembers = computed(() => {
     const ids = new Set(changedCoords.value.map((c) => c.rowId));
@@ -76,7 +68,7 @@ export const useMembersStore = defineStore("members", () => {
       totalCount.value = count;
       changedCoords.value = [];
     } catch (e) {
-      console.error("Failed to fetch members:", e);
+      console.error('Failed to fetch members:', e);
       throw e;
     } finally {
       isLoading.value = false;
@@ -104,10 +96,10 @@ export const useMembersStore = defineStore("members", () => {
   // — Sort (resets to page 1) —
   function setSort(key: string) {
     if (sortKey.value === key) {
-      sortOrder.value = sortOrder.value === "asc" ? "desc" : "asc";
+      sortOrder.value = sortOrder.value === 'asc' ? 'desc' : 'asc';
     } else {
       sortKey.value = key;
-      sortOrder.value = "asc";
+      sortOrder.value = 'asc';
     }
     currentPage.value = 1;
     fetchMembers();
@@ -121,7 +113,7 @@ export const useMembersStore = defineStore("members", () => {
   }
 
   function clearSearch() {
-    searchQuery.value = "";
+    searchQuery.value = '';
     currentPage.value = 1;
     fetchMembers();
   }
@@ -130,10 +122,7 @@ export const useMembersStore = defineStore("members", () => {
   function setFilter(field: string, values: any[]) {
     const allOptions = filterItems.value[field];
     // If all options selected (or none), treat as "no filter"
-    if (
-      values.length === 0 ||
-      (allOptions && values.length === allOptions.length)
-    ) {
+    if (values.length === 0 || (allOptions && values.length === allOptions.length)) {
       delete activeFilters.value[field];
     } else {
       activeFilters.value[field] = values;
@@ -168,14 +157,8 @@ export const useMembersStore = defineStore("members", () => {
   }
 
   // — Edit tracking (unchanged) —
-  function _updateChangedCoords(
-    rowId: number,
-    field: string,
-    isBackToOriginal: boolean,
-  ) {
-    const idx = changedCoords.value.findIndex(
-      (c) => c.rowId === rowId && c.field === field,
-    );
+  function _updateChangedCoords(rowId: number, field: string, isBackToOriginal: boolean) {
+    const idx = changedCoords.value.findIndex((c) => c.rowId === rowId && c.field === field);
     if (isBackToOriginal) {
       if (idx !== -1) changedCoords.value.splice(idx, 1);
     } else {
@@ -183,12 +166,7 @@ export const useMembersStore = defineStore("members", () => {
     }
   }
 
-  function updateMemberField(
-    rowId: number,
-    field: string,
-    value: any,
-    arrayIndex?: number,
-  ) {
+  function updateMemberField(rowId: number, field: string, value: any, arrayIndex?: number) {
     const member = membersMap.value.get(rowId);
     const original = originalMembersMap.value.get(rowId);
     if (!member || !original) return;
@@ -201,8 +179,7 @@ export const useMembersStore = defineStore("members", () => {
       member[f] = value;
     }
 
-    const isBackToOriginal =
-      JSON.stringify(member[f]) === JSON.stringify(original[f]);
+    const isBackToOriginal = JSON.stringify(member[f]) === JSON.stringify(original[f]);
     _updateChangedCoords(rowId, field, isBackToOriginal);
   }
 
@@ -211,7 +188,7 @@ export const useMembersStore = defineStore("members", () => {
     const original = originalMembersMap.value.get(rowId);
     const f = field as keyof Member;
     if (member && Array.isArray(member[f])) {
-      (member[f] as any[]).push("");
+      (member[f] as any[]).push('');
       const isBackToOriginal =
         !!original && JSON.stringify(member[f]) === JSON.stringify(original[f]);
       _updateChangedCoords(rowId, field, isBackToOriginal);
@@ -240,7 +217,7 @@ export const useMembersStore = defineStore("members", () => {
       }
       await fetchMembers();
     } catch (e) {
-      console.error("Failed to save:", e);
+      console.error('Failed to save:', e);
       throw e;
     } finally {
       isSaving.value = false;

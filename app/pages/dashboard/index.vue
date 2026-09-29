@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { useMembers } from '~/composables/members/useMembers';
+import { useUsers } from '~/composables/user/useUser';
 import { useOverviewStore } from '~/stores/overview';
 
 definePageMeta({
   middleware: 'auth',
   layout: 'dashboard',
 });
+
+const { newMembersCount, monthlyCounts, weeklyCounts } = useMembers();
+const { data: users } = useUsers();
 
 const overviewStore = useOverviewStore();
 
@@ -25,14 +30,10 @@ const changeNewMembersMode = () => {
     <section>
       <MoleculeGraphCard
         :title="'Nieuwe leden'"
-        :value="overviewStore.newMembersCount"
-        :data="
-          newMembersMode === 'week'
-            ? overviewStore.groupByWeek(overviewStore.membersHistory)
-            : overviewStore.groupByMonth(overviewStore.membersHistory)
-        "
+        :value="newMembersCount"
+        :data="newMembersMode === 'week' ? weeklyCounts : monthlyCounts"
         :mode="newMembersMode"
-        @changeMode="changeNewMembersMode"
+        @change-mode="changeNewMembersMode"
       />
     </section>
   </main>

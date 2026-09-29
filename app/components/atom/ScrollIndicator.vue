@@ -1,10 +1,8 @@
-<script setup lang="ts">
-
-</script>
+<script setup lang="ts"></script>
 
 <template>
   <div aria-hidden="true" class="scroll-indicator">
-    <div class="scroll-dot"/>
+    <div class="scroll-dot" />
   </div>
 </template>
 

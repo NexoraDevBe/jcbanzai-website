@@ -274,7 +274,7 @@ const cta = () => {
     <h2>Trainers</h2>
     <section class="trainers">
       <div class="trainers-wrapper">
-        <MoleculeCardItem v-for="item in trainerItems" :card="item" />
+        <MoleculeCardItem v-for="item in trainerItems" :key="item.title" :card="item" />
       </div>
       <div class="trainers-api">
         <p>

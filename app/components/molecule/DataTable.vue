@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { Column } from "~/types";
+import type { Column } from '~/types';
 
 interface Props {
   columns: Column[];
   data: any[];
   sortKey: string;
-  sortOrder: "asc" | "desc";
+  sortOrder: 'asc' | 'desc';
   changedCoords: { rowId: number; field: string }[];
   filterItems?: Record<string, any[]>;
   activeFilters?: Record<string, any[]>;
@@ -31,7 +31,7 @@ const stagedFilters = ref<Record<string, any[]>>({});
 
 function handleFilter(key: string, items: any[]) {
   selectedFilters.value[key] = [...items];
-  emit("filter", key, selectedFilters.value[key]);
+  emit('filter', key, selectedFilters.value[key]);
 }
 
 function initColumnFilters(key: string, items: any[]) {
@@ -51,18 +51,15 @@ watch(
 );
 
 // ── Changed tracking ───────────────────────────────────────────────
-const changedSet = computed(
-  () => new Set(props.changedCoords.map((c) => `${c.rowId}-${c.field}`)),
-);
-const checkIfChanged = (rowId: number, field: string) =>
-  changedSet.value.has(`${rowId}-${field}`);
+const changedSet = computed(() => new Set(props.changedCoords.map((c) => `${c.rowId}-${c.field}`)));
+const checkIfChanged = (rowId: number, field: string) => changedSet.value.has(`${rowId}-${field}`);
 
 // Stable per-row string used by v-memo — only changes when this specific
 // row's changed fields change, so other rows are never re-rendered.
 const changedFieldsByRow = computed(() => {
   const map = new Map<number, string>();
   for (const c of props.changedCoords) {
-    map.set(c.rowId, (map.get(c.rowId) ?? "") + c.field);
+    map.set(c.rowId, (map.get(c.rowId) ?? '') + c.field);
   }
   return map;
 });
@@ -73,64 +70,54 @@ const deleteSelected = (rowId: number) => {
   const idx = selectedRows.value.indexOf(rowId);
   if (idx !== -1) selectedRows.value.splice(idx, 1);
   else selectedRows.value.push(rowId);
-  emit("delete", selectedRows.value);
+  emit('delete', selectedRows.value);
 };
 
 // ── Handlers ───────────────────────────────────────────────────────
-const handleUpdate = (
-  rowId: number,
-  field: string,
-  value: any,
-  arrayIndex?: number,
-) => emit("update", rowId, field, value, arrayIndex);
-const handleAddArrayItem = (rowId: number, field: string) =>
-  emit("addArrayItem", rowId, field);
+const handleUpdate = (rowId: number, field: string, value: any, arrayIndex?: number) =>
+  emit('update', rowId, field, value, arrayIndex);
+const handleAddArrayItem = (rowId: number, field: string) => emit('addArrayItem', rowId, field);
 const handleRemoveArrayItem = (rowId: number, field: string, index: number) =>
-  emit("removeArrayItem", rowId, field, index);
+  emit('removeArrayItem', rowId, field, index);
 
 // ── Server-side search ─────────────────────────────────────────────
 // `inputValue` is what the user is typing — never triggers a fetch on its own.
 // Fetching only happens on commitSearch() (button click or Enter).
-const inputValue = ref(props.searchQuery ?? "");
+const inputValue = ref(props.searchQuery ?? '');
 
 // Keep input in sync if the store clears/changes the search externally
 watch(
   () => props.searchQuery,
   (val) => {
-    inputValue.value = val ?? "";
+    inputValue.value = val ?? '';
   },
 );
 
 function commitSearch() {
-  emit("search", inputValue.value.trim());
+  emit('search', inputValue.value.trim());
 }
 
 function clearSearch() {
-  inputValue.value = "";
-  emit("search", "");
+  inputValue.value = '';
+  emit('search', '');
 }
 
 const hasActiveSearch = computed(() => !!props.searchQuery?.trim());
 
 // ── Mobile columns ─────────────────────────────────────────────────
-const mobileColumns = computed(() =>
-  props.columns.filter((c) => c.className !== "dnone"),
-);
+const mobileColumns = computed(() => props.columns.filter((c) => c.className !== 'dnone'));
 
 // ── Mobile: sort sheet ─────────────────────────────────────────────
 const sortSheetOpen = ref(false);
 const sortableColumns = computed(() =>
   props.columns.filter(
     (c) =>
-      c.className !== "dnone" &&
-      (c.type === "text" ||
-        c.type === "readonly" ||
-        c.type === "date" ||
-        c.type === "textarea"),
+      c.className !== 'dnone' &&
+      (c.type === 'text' || c.type === 'readonly' || c.type === 'date' || c.type === 'textarea'),
   ),
 );
 const handleMobileSort = (key: string) => {
-  emit("sort", key);
+  emit('sort', key);
   sortSheetOpen.value = false;
 };
 
@@ -143,43 +130,43 @@ const filterableColumns = computed(() =>
 const filterFormatItem = computed<(item: unknown) => string>(() => (item) => {
   switch (item) {
     case false:
-      return "Nee";
+      return 'Nee';
     case true:
-      return "Ja";
-    case "01-Beginner":
-      return "Beginner";
-    case "02-Kyu 6":
-      return "6e Kyu";
-    case "03-Kyu 5":
-      return "5e Kyu";
-    case "04-Kyu 4":
-      return "4e Kyu";
-    case "05-Kyu 3":
-      return "3e Kyu";
-    case "06-Kyu 2":
-      return "2e Kyu";
-    case "07-Kyu 1":
-      return "1e Kyu";
-    case "08-Dan 1":
-      return "1e Dan";
-    case "09-Dan 2":
-      return "2e Dan";
-    case "10-Dan 3":
-      return "3e Dan";
-    case "11-Dan 4":
-      return "4e Dan";
-    case "12-Dan 5":
-      return "5e Dan";
-    case "13-Dan 6":
-      return "6e Dan";
-    case "14-Dan 7":
-      return "7e Dan";
-    case "15-Dan 8":
-      return "8e Dan";
-    case "16-Dan 9":
-      return "9e Dan";
-    case "17-Dan 10":
-      return "10e Dan";
+      return 'Ja';
+    case '01-Beginner':
+      return 'Beginner';
+    case '02-Kyu 6':
+      return '6e Kyu';
+    case '03-Kyu 5':
+      return '5e Kyu';
+    case '04-Kyu 4':
+      return '4e Kyu';
+    case '05-Kyu 3':
+      return '3e Kyu';
+    case '06-Kyu 2':
+      return '2e Kyu';
+    case '07-Kyu 1':
+      return '1e Kyu';
+    case '08-Dan 1':
+      return '1e Dan';
+    case '09-Dan 2':
+      return '2e Dan';
+    case '10-Dan 3':
+      return '3e Dan';
+    case '11-Dan 4':
+      return '4e Dan';
+    case '12-Dan 5':
+      return '5e Dan';
+    case '13-Dan 6':
+      return '6e Dan';
+    case '14-Dan 7':
+      return '7e Dan';
+    case '15-Dan 8':
+      return '8e Dan';
+    case '16-Dan 9':
+      return '9e Dan';
+    case '17-Dan 10':
+      return '10e Dan';
     default:
       return String(item);
   }
@@ -219,7 +206,7 @@ function openFilterSheet() {
 function applyFilters() {
   for (const [key, items] of Object.entries(stagedFilters.value)) {
     selectedFilters.value[key] = [...items];
-    emit("filter", key, items);
+    emit('filter', key, items);
   }
   filterSheetOpen.value = false;
 }
@@ -235,17 +222,9 @@ function closeFilterSheet() {
 <template>
   <div class="dt-root">
     <!-- ── Desktop search bar ─────────────────────────────────────── -->
-    <div
-      v-if="searchQuery !== undefined"
-      class="desktop-search-bar desktop-only"
-    >
+    <div v-if="searchQuery !== undefined" class="desktop-search-bar desktop-only">
       <div class="search-input-wrap">
-        <IconSearch
-          :size="15"
-          :stroke-width="2"
-          color="secondary"
-          class="search-icon"
-        />
+        <IconSearch :size="15" :stroke-width="2" color="secondary" class="search-icon" />
         <input
           v-model="inputValue"
           type="search"
@@ -279,12 +258,7 @@ function closeFilterSheet() {
     <div class="mobile-toolbar mobile-only">
       <div class="search-input-container">
         <div v-if="searchQuery !== undefined" class="search-input-wrap">
-          <IconSearch
-            :size="15"
-            :stroke-width="2"
-            color="secondary"
-            class="search-icon"
-          />
+          <IconSearch :size="15" :stroke-width="2" color="secondary" class="search-icon" />
           <input
             v-model="inputValue"
             type="search"
@@ -332,9 +306,7 @@ function closeFilterSheet() {
       >
         <IconFilter :size="16" :stroke-width="2" color="secondary" />
         <span>Filteren</span>
-        <span v-if="activeFilterCount > 0" class="filter-badge">{{
-          activeFilterCount
-        }}</span>
+        <span v-if="activeFilterCount > 0" class="filter-badge">{{ activeFilterCount }}</span>
       </button>
     </div>
 
@@ -380,11 +352,7 @@ function closeFilterSheet() {
         </div>
 
         <div class="sheet-body">
-          <div
-            v-for="col in filterableColumns"
-            :key="col.key"
-            class="filter-group"
-          >
+          <div v-for="col in filterableColumns" :key="col.key" class="filter-group">
             <p class="filter-group-label">{{ col.label }}</p>
             <div class="filter-chips">
               <button
@@ -430,11 +398,7 @@ function closeFilterSheet() {
         <div
           v-for="row in data"
           :key="row.id"
-          v-memo="[
-            row,
-            changedFieldsByRow.get(row.id),
-            selectedRows.includes(row.id),
-          ]"
+          v-memo="[row, changedFieldsByRow.get(row.id), selectedRows.includes(row.id)]"
           class="table-row"
           :class="{ 'selected-row': selectedRows.includes(row.id) }"
         >
@@ -451,18 +415,9 @@ function closeFilterSheet() {
             :changed="checkIfChanged(row.id, column.key)"
             :options="column.options"
             :expand-all="expandAll"
-            @update="
-              handleUpdate(
-                row.id,
-                column.key as string,
-                $event.value,
-                $event.index,
-              )
-            "
+            @update="handleUpdate(row.id, column.key as string, $event.value, $event.index)"
             @add-array-item="handleAddArrayItem(row.id, column.key as string)"
-            @remove-array-item="
-              handleRemoveArrayItem(row.id, column.key as string, $event)
-            "
+            @remove-array-item="handleRemoveArrayItem(row.id, column.key as string, $event)"
           />
         </div>
       </div>
@@ -471,20 +426,14 @@ function closeFilterSheet() {
     <!-- ── Mobile cards ───────────────────────────────────────────── -->
     <div class="mobile-cards mobile-only">
       <div v-if="data.length === 0" class="no-results">
-        <span v-if="hasActiveSearch"
-          >Geen resultaten voor "{{ searchQuery }}"</span
-        >
+        <span v-if="hasActiveSearch">Geen resultaten voor "{{ searchQuery }}"</span>
         <span v-else>Geen gegevens beschikbaar</span>
       </div>
 
       <div
         v-for="row in data"
         :key="`card-${row.id}`"
-        v-memo="[
-          row,
-          changedFieldsByRow.get(row.id),
-          selectedRows.includes(row.id),
-        ]"
+        v-memo="[row, changedFieldsByRow.get(row.id), selectedRows.includes(row.id)]"
         class="card"
         :class="{ 'card--selected': selectedRows.includes(row.id) }"
       >
@@ -517,20 +466,9 @@ function closeFilterSheet() {
                 :changed="checkIfChanged(row.id, column.key)"
                 :options="column.options"
                 :expand-all="expandAll"
-                @update="
-                  handleUpdate(
-                    row.id,
-                    column.key as string,
-                    $event.value,
-                    $event.index,
-                  )
-                "
-                @add-array-item="
-                  handleAddArrayItem(row.id, column.key as string)
-                "
-                @remove-array-item="
-                  handleRemoveArrayItem(row.id, column.key as string, $event)
-                "
+                @update="handleUpdate(row.id, column.key as string, $event.value, $event.index)"
+                @add-array-item="handleAddArrayItem(row.id, column.key as string)"
+                @remove-array-item="handleRemoveArrayItem(row.id, column.key as string, $event)"
               />
             </div>
           </div>
@@ -682,14 +620,14 @@ function closeFilterSheet() {
   padding-bottom: 1rem;
 
   background:
-    linear-gradient(to right, var(--primary, #fff) 20%, transparent) left
-      center / 3rem 100% local no-repeat,
-    linear-gradient(to left, var(--primary, #fff) 20%, transparent) right
-      center / 3rem 100% local no-repeat,
-    linear-gradient(to right, rgba(0, 0, 0, 0.07), transparent) left center /
-      1.2rem 100% scroll no-repeat,
-    linear-gradient(to left, rgba(0, 0, 0, 0.07), transparent) right center /
-      1.2rem 100% scroll no-repeat;
+    linear-gradient(to right, var(--primary, #fff) 20%, transparent) left center / 3rem 100% local
+      no-repeat,
+    linear-gradient(to left, var(--primary, #fff) 20%, transparent) right center / 3rem 100% local
+      no-repeat,
+    linear-gradient(to right, rgba(0, 0, 0, 0.07), transparent) left center / 1.2rem 100% scroll
+      no-repeat,
+    linear-gradient(to left, rgba(0, 0, 0, 0.07), transparent) right center / 1.2rem 100% scroll
+      no-repeat;
 
   .table {
     display: table;
@@ -847,8 +785,8 @@ function closeFilterSheet() {
       border: none;
       min-width: unset;
       width: 100%;
-      input[type="text"],
-      input[type="date"],
+      input[type='text'],
+      input[type='date'],
       select {
         min-width: unset;
         width: 100%;

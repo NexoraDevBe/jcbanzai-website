@@ -17,12 +17,8 @@ const emit = defineEmits<{
       <p>{{ message }}</p>
 
       <div class="actions">
-        <button type="button" class="cancel-btn" @click="emit('cancel')">
-          Annuleren
-        </button>
-        <button type="button" class="confirm-btn" @click="emit('confirm')">
-          Verdergaan
-        </button>
+        <button type="button" class="cancel-btn" @click="emit('cancel')">Annuleren</button>
+        <button type="button" class="confirm-btn" @click="emit('confirm')">Verdergaan</button>
       </div>
     </div>
   </div>

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 interface Props {
-  navigationLinks: Array<{ text: string; href: string; external?: boolean }>
-  socialLinks: Array<{ name: string; href: string }>
-  contactLinks: Array<{ text: string; href: string; external?: boolean }>
-  companyDetails: string[]
+  navigationLinks: Array<{ text: string; href: string; external?: boolean }>;
+  socialLinks: Array<{ name: string; href: string }>;
+  contactLinks: Array<{ text: string; href: string; external?: boolean }>;
+  companyDetails: string[];
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>

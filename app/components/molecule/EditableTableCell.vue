@@ -2,15 +2,15 @@
 interface Props {
   value: any;
   type:
-    | "text"
-    | "textarea"
-    | "checkbox"
-    | "date"
-    | "select"
-    | "array-text"
-    | "array-select"
-    | "array-select-horizontal"
-    | "readonly";
+    | 'text'
+    | 'textarea'
+    | 'checkbox'
+    | 'date'
+    | 'select'
+    | 'array-text'
+    | 'array-select'
+    | 'array-select-horizontal'
+    | 'readonly';
   disabled?: boolean;
   className?: string;
   options?: Array<{ value: string | number; label: string }>;
@@ -29,24 +29,24 @@ const emit = defineEmits<{
 
 const handleInput = (event: Event) => {
   const target = event.target as HTMLInputElement | HTMLSelectElement;
-  if (props.type === "checkbox") {
-    emit("update", {
+  if (props.type === 'checkbox') {
+    emit('update', {
       value: (target as HTMLInputElement).checked,
       index: props.arrayIndex,
     });
   } else {
-    emit("update", { value: target.value, index: props.arrayIndex });
+    emit('update', { value: target.value, index: props.arrayIndex });
   }
 };
 
 const handleAddItem = () => {
   arrayShow.value = true;
-  emit("addArrayItem");
+  emit('addArrayItem');
 };
 
 const handleRemoveItem = (index: number) => {
   if (index === 1 && props.value.length === 2) arrayShow.value = false;
-  emit("removeArrayItem", index);
+  emit('removeArrayItem', index);
 };
 
 const handleTextareaClose = () => {
@@ -56,7 +56,7 @@ const handleTextareaClose = () => {
 const arrayShow = ref<boolean>(false);
 const textareaShow = ref<boolean>(false);
 
-const tempValue = ref<string>("");
+const tempValue = ref<string>('');
 const handleTextareaInput = (input: string) => {
   tempValue.value = input;
 };
@@ -64,10 +64,7 @@ const handleTextareaInput = (input: string) => {
 watch(
   () => props.expandAll,
   (newVal) => {
-    if (
-      newVal !== undefined &&
-      (props.type === "array-text" || props.type === "array-select")
-    ) {
+    if (newVal !== undefined && (props.type === 'array-text' || props.type === 'array-select')) {
       if (props.value.length > 1) arrayShow.value = newVal;
     }
   },
@@ -98,32 +95,16 @@ watch(
     />
 
     <!-- Select -->
-    <select
-      v-else-if="type === 'select'"
-      :value="value"
-      :disabled="disabled"
-      @change="handleInput"
-    >
-      <option
-        v-for="option in options"
-        :key="option.value"
-        :value="option.value"
-      >
+    <select v-else-if="type === 'select'" :value="value" :disabled="disabled" @change="handleInput">
+      <option v-for="option in options" :key="option.value" :value="option.value">
         {{ option.label }}
       </option>
     </select>
 
     <!-- Horizontal Array Select -->
-    <div
-      v-else-if="type === 'array-select-horizontal'"
-      class="array-horizontal-container"
-    >
+    <div v-else-if="type === 'array-select-horizontal'" class="array-horizontal-container">
       <div class="array-horizontal-items">
-        <div
-          v-for="(item, index) in value"
-          :key="index"
-          class="array-horizontal-item"
-        >
+        <div v-for="(item, index) in value" :key="index" class="array-horizontal-item">
           <select
             :value="item"
             :disabled="disabled"
@@ -134,11 +115,7 @@ watch(
               })
             "
           >
-            <option
-              v-for="option in options"
-              :key="option.value"
-              :value="option.value"
-            >
+            <option v-for="option in options" :key="option.value" :value="option.value">
               {{ option.label }}
             </option>
           </select>
@@ -196,11 +173,7 @@ watch(
             })
           "
         >
-          <option
-            v-for="option in options"
-            :key="option.value"
-            :value="option.value"
-          >
+          <option v-for="option in options" :key="option.value" :value="option.value">
             {{ option.label }}
           </option>
         </select>
@@ -224,12 +197,7 @@ watch(
             :stroke-width="2.5"
             :color="'gray-800'"
           />
-          <IconAddCross
-            v-else
-            :size="16"
-            :stroke-width="2"
-            :color="'success'"
-          />
+          <IconAddCross v-else :size="16" :stroke-width="2" :color="'success'" />
         </button>
 
         <!-- Other items: remove -->
@@ -267,20 +235,12 @@ watch(
         }
       "
     >
-      <p>{{ value.length > 10 ? value.substring(0, 20) + "…" : value }}</p>
+      <p>{{ value.length > 10 ? value.substring(0, 20) + '…' : value }}</p>
 
       <Teleport to="body">
-        <div
-          v-show="textareaShow"
-          class="textarea-overlay"
-          @click.self="handleTextareaClose"
-        >
+        <div v-show="textareaShow" class="textarea-overlay" @click.self="handleTextareaClose">
           <div class="textarea-modal">
-            <textarea
-              :value="value"
-              :disabled="disabled"
-              @input="handleTextareaInput"
-            />
+            <textarea :value="value" :disabled="disabled" @input="handleTextareaInput" />
             <button
               class="btn-save"
               @click="
@@ -292,22 +252,14 @@ watch(
             >
               Opslaan
             </button>
-            <button class="btn-close" @click="handleTextareaClose">
-              Annuleren
-            </button>
+            <button class="btn-close" @click="handleTextareaClose">Annuleren</button>
           </div>
         </div>
       </Teleport>
     </div>
 
     <!-- Text (default) -->
-    <input
-      v-else
-      type="text"
-      :value="value"
-      :disabled="disabled"
-      @input="handleInput"
-    />
+    <input v-else type="text" :value="value" :disabled="disabled" @input="handleInput" />
   </div>
 </template>
 
@@ -425,8 +377,8 @@ watch(
   }
 
   /* ── Shared input / select / date base ── */
-  input[type="text"],
-  input[type="date"],
+  input[type='text'],
+  input[type='date'],
   select {
     width: 100%;
     min-width: 10rem;
@@ -440,7 +392,7 @@ watch(
     line-height: 1.2;
   }
 
-  input[type="checkbox"] {
+  input[type='checkbox'] {
     margin-left: 0.5rem;
     accent-color: var(--secondary);
     opacity: 0.3;
@@ -510,7 +462,7 @@ watch(
     gap: 0.25rem;
     align-items: center;
 
-    input[type="text"],
+    input[type='text'],
     select {
       flex: 1;
       border-radius: 0.4rem;
@@ -520,7 +472,7 @@ watch(
     select {
       background-color: var(--gray-150);
     }
-    input[type="text"] {
+    input[type='text'] {
       background-color: var(--secondary-10);
     }
   }

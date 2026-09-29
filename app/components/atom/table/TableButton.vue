@@ -1,5 +1,8 @@
 <script setup lang="ts">
-defineProps<{ disabled: boolean; className?: string }>();
+withDefaults(defineProps<{ disabled?: boolean; className?: string }>(), {
+  disabled: false,
+  className: '',
+});
 </script>
 <template>
   <button :disabled="disabled" class="table-button" :class="className">
@@ -25,16 +28,25 @@ defineProps<{ disabled: boolean; className?: string }>();
   &.success {
     background: var(--success);
     color: var(--light);
+    border: none;
   }
 
   &.danger {
     background: var(--danger);
     color: var(--light);
+    border: none;
   }
 
   &.warning {
     background: var(--warning);
     color: var(--dark);
+    border: none;
+  }
+
+  &.ghost {
+    background: var(--gray-200);
+    color: var(--secondary);
+    border: none;
   }
 }
 </style>

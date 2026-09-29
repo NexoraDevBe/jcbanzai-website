@@ -1,5 +1,7 @@
-import type { Session, SupabaseClient, User } from '@supabase/supabase-js';
 import {
+  type Session,
+  type SupabaseClient,
+  type User,
   type AuthError,
   type AuthTokenResponsePassword,
   createClient,

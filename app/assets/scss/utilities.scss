@@ -315,6 +315,28 @@
   gap: 0.5rem;
 }
 
+.form-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--secondary-20);
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: var(--secondary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  cursor: pointer;
+  height: 100%;
+
+  option {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+}
+
 .error-message {
   text-align: center;
   color: var(--secondary);
@@ -339,9 +361,23 @@
   width: fit-content;
 }
 
+.button-wrapper {
+  width: fit-content;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
 // SPACING
 .m-0 {
   margin: 0;
+}
+
+.mr-auto {
+  margin-right: auto;
 }
 
 // WIDTH
@@ -352,4 +388,17 @@
 
 .w-15 {
   width: 15rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+// FLEX
+.justify-self-start {
+  justify-self: start;
+}
+
+.grow {
+  flex-grow: 1;
 }

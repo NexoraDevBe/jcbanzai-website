@@ -5,7 +5,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  delete: [void];
+  delete: [];
 }>();
 
 const open = ref<boolean>(false);
@@ -36,7 +36,7 @@ const handleOpen = () => {
     <button class="action danger" @click="handleOpen">
       <IconTrash :size="16" :stroke-width="2" color="danger" />
     </button>
-    <div class="confirm-container" v-if="open" ref="confirmRef">
+    <div v-if="open" ref="confirmRef" class="confirm-container">
       <p>Bent u zeker?</p>
       <button class="action success" @click="handleDelete">
         <IconCheck :size="16" :stroke-width="2" color="success" />

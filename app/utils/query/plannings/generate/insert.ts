@@ -1,6 +1,5 @@
 import z from 'zod';
-import { PlanningTypeOrder, WeekSchedule } from '~/utils/enums/planning';
-import type { PlanningResponse, Plannings } from '../get';
+import { WeekSchedule } from '~/utils/enums/planning';
 
 export const insertPlanningGenerateSchema = z.object({
   year: z.number(),

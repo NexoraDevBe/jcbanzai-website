@@ -3,8 +3,8 @@ defineProps<{ value?: string | string[]; className?: string }>();
 </script>
 <template>
   <div class="cell" :class="[className]">
-    <div v-if="Array.isArray(value)" v-for="item in value" :key="item">
-      <span>{{ item }}</span>
+    <div v-if="Array.isArray(value)">
+      <span v-for="item in value" :key="item">{{ item }}</span>
     </div>
     <div v-else-if="value">
       <span>{{ value }}</span>

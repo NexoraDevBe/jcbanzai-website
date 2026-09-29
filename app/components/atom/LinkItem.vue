@@ -1,19 +1,19 @@
 <script setup lang="ts">
 interface Props {
-  href: string
-  external?: boolean
+  href: string;
+  external?: boolean;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
   <li class="link-item">
     <NuxtLink
-        :to="href"
-        :target="external ? '_blank' : undefined"
-        :external="external"
-        class="link"
+      :to="href"
+      :target="external ? '_blank' : undefined"
+      :external="external"
+      class="link"
     >
       <slot />
     </NuxtLink>

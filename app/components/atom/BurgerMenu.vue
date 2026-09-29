@@ -1,36 +1,32 @@
 <script setup lang="ts">
 interface Props {
-  isOpen?: boolean
-  hasInteracted?: boolean
+  isOpen?: boolean;
+  hasInteracted?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   isOpen: false,
-  hasInteracted: false
-})
+  hasInteracted: false,
+});
 
 const emit = defineEmits<{
-  toggle: []
-}>()
+  toggle: [];
+}>();
 
 const handleToggle = () => {
-  emit('toggle')
-}
+  emit('toggle');
+};
 </script>
 
 <template>
   <div
-      class="burger-menu-container"
-      :class="{
+    class="burger-menu-container"
+    :class="{
       opened: hasInteracted && isOpen,
-      closed: hasInteracted && !isOpen
+      closed: hasInteracted && !isOpen,
     }"
   >
-    <button
-        aria-label="navigatie menu knop"
-        @click="handleToggle"
-        class="burger-menu"
-    >
+    <button aria-label="navigatie menu knop" class="burger-menu" @click="handleToggle">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
@@ -89,8 +85,12 @@ $anim-speed: 0.6s;
     span {
       @include line-base;
 
-      &:first-child { top: 30%; }
-      &:last-child { top: 70%; }
+      &:first-child {
+        top: 30%;
+      }
+      &:last-child {
+        top: 70%;
+      }
     }
   }
 
@@ -114,9 +114,15 @@ $anim-speed: 0.6s;
     }
 
     .burger-menu span {
-      &:first-child { @include animation(burger-to-cross-first); }
-      &:nth-child(2) { @include animation(burger-to-cross-middle); }
-      &:last-child  { @include animation(burger-to-cross-last); }
+      &:first-child {
+        @include animation(burger-to-cross-first);
+      }
+      &:nth-child(2) {
+        @include animation(burger-to-cross-middle);
+      }
+      &:last-child {
+        @include animation(burger-to-cross-last);
+      }
     }
   }
 
@@ -127,9 +133,15 @@ $anim-speed: 0.6s;
     }
 
     .burger-menu span {
-      &:first-child { @include animation(cross-to-burger-first); }
-      &:nth-child(2) { @include animation(cross-to-burger-middle); }
-      &:last-child  { @include animation(cross-to-burger-last); }
+      &:first-child {
+        @include animation(cross-to-burger-first);
+      }
+      &:nth-child(2) {
+        @include animation(cross-to-burger-middle);
+      }
+      &:last-child {
+        @include animation(cross-to-burger-last);
+      }
     }
   }
 }
