@@ -10,16 +10,18 @@ import { useMemberMutation } from '~/composables/members/useMemberMutation';
 import { InputType } from '~/utils/enums/inputs';
 import { Dojo, Geslacht, GeslachtLabel, Graad, GraadLabel } from '~/utils/enums/members';
 import { formatEnumToOptions } from '~/utils/inputs/formatter';
+import { useAuth } from '~/composables/auth/useAuth';
+import { Role } from '~/utils/enums/roles';
 
 definePageMeta({
   middleware: 'auth',
   layout: 'dashboard',
 });
 
-const userStore = useUserStore();
 const { upsertMember, upsert, removeMember } = useMemberMutation();
 const { isDataColumn } = useTable<Member>();
 const { cancelLoading } = useEditableCell<Member>();
+const { role } = useAuth();
 
 const { data, isLoading } = useMembers();
 const safeData = computed(() => data.value ?? []);
@@ -225,7 +227,7 @@ const onRemove = (id: number) => {
         search-placeholder="Zoek op naam, gemeente..."
       >
         <AtomTableButton
-          v-show="userStore.userRole === 'superadmin'"
+          v-if="isAllowedAccess(role, Role.SUPER_ADMIN)"
           :disabled="upsert.isPending.value"
           @click="handleDownloadClick"
         >

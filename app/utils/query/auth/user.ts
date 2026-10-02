@@ -1,7 +1,7 @@
 export const user = async () => {
   const supabase = useSupabase();
 
-  const { data: userData } = await supabase.auth.getUser();
+  const { data } = await supabase.auth.getUser();
 
-  return userData.user;
+  return data.user;
 };
