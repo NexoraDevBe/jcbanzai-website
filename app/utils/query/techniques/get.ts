@@ -1,27 +1,24 @@
 import type { Belt } from '~/utils/enums/tehcniques';
 
 export type Technique = {
-  id: number;
   name: string;
   belt: Belt;
+  category: Category;
+  translation: string;
+  video: string;
+  id: number;
 };
+export type Techniques = Technique[];
 
-export type MemberResponse = Omit<Technique, 'leeftijd'>;
-
-export type Plannings = Technique[];
-
-export const get = async (): Promise<Technique> => {
+export const get = async (): Promise<Techniques> => {
   const supabase = useSupabase();
 
   const { data } = await supabase
     .from('Techniques')
     .select('*')
-    .order('created_at', { ascending: false })
-    .overrideTypes<MemberResponse[], { merge: false }>();
+    .overrideTypes<Techniques, { merge: false }>();
 
-  return (data ?? []).map((member) => ({
-    ...member,
-    postcode: String(member.postcode),
-    leeftijd: calculateAge(member.geboorte_datum),
-  }));
+  console.log(data);
+
+  return data ?? [];
 };

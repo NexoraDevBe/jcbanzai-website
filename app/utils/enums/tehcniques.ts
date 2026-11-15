@@ -21,3 +21,25 @@ export const BeltLabel = {
   [Belt.BROWN]: 'Bruin',
   [Belt.BLACK]: 'Zwart',
 } as const;
+
+const Categories = {
+  PROTOCOL: 'protocol',
+  FALL: 'val',
+  THROW: 'worp',
+  HOLD: 'houtgreep',
+  CHOKE: 'wurging',
+  JOINT_LOCK: 'klem',
+  KATA: 'kata',
+};
+
+export type Categories = (typeof Categories)[keyof typeof Categories];
+
+export const CategoriesLabel = {
+  [Categories.PROTOCOL]: 'protocol',
+  [Categories.FALL]: 'val',
+  [Categories.THROW]: 'worp',
+  [Categories.HOLD]: 'houtgreep',
+  [Categories.CHOKE]: 'wurging',
+  [Categories.JOINT_LOCK]: 'klem',
+  [Categories.KATA]: 'kata',
+} as const;
