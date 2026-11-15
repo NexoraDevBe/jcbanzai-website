@@ -12,7 +12,7 @@ export type ColumnDef<T> = {
   sort?: boolean;
   filter?: boolean;
   search?: boolean;
-  options?: Option[];
+  options?: Option<unknown>[];
   width?: number;
   minWidth?: number;
   virtual?: boolean;

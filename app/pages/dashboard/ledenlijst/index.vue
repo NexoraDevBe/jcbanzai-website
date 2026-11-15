@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useUserStore } from '~/stores/user';
 import { countries } from 'countries-list';
 import { downloadExcel } from '~/utils/files';
 import { useMembers } from '~/composables/members/useMembers';
@@ -253,7 +252,6 @@ const onRemove = (id: number) => {
       >
         <template #cell-voornaam="{ row, cell, key }">
           <AtomTableInput
-            :loading="upsert.isPending"
             :row="row"
             :column="key"
             :value="cell"

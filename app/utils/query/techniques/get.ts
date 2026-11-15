@@ -1,4 +1,4 @@
-import type { Belt } from '~/utils/enums/tehcniques';
+import type { Belt, Category } from '~/utils/enums/techniques';
 
 export type Technique = {
   name: string;

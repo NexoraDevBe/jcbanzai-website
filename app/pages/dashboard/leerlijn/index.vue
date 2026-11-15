@@ -1,127 +1,62 @@
 <script setup lang="ts">
-import { useTechniquesStore } from '~/stores/techniques';
-import { useUserStore } from '~/stores/user';
-import type { Column } from '~/types';
 import { useTechniques } from '~/composables/techniques/useTechniques';
+import type { ColumnDef } from '~/components/molecule/table/Table.vue';
+import type { Technique } from '~/utils/query/techniques/get';
+import { formatEnumToOptions } from '~/utils/inputs/formatter';
+import { Belt, BeltLabel, Category, CategoryLabel } from '~/utils/enums/techniques';
 
 definePageMeta({
   middleware: 'auth',
   layout: 'dashboard',
 });
 
-const userStore = useUserStore();
-const techniquesStore = useTechniquesStore();
+const { isDataColumn } = useTable<Technique>();
+// const { cancelLoading } = useEditableCell<Technique>();
+// const { role } = useAuth();
 
-onMounted(async () => {
-  await Promise.all([techniquesStore.fetchTechniques(), techniquesStore.fetchFilterOptions()]);
-});
+const { data, isLoading } = useTechniques();
+const safeData = computed(() => data.value ?? []);
 
-const disabled = computed(() => userStore.userRole === 'user');
-
-const beltOptions = [
-  { value: 'white', label: 'wit' },
-  { value: 'yellow', label: 'geel' },
-  { value: 'orange', label: 'oranje' },
-  { value: 'green', label: 'groen' },
-  { value: 'blue', label: 'blauw' },
-  { value: 'brown', label: 'bruin' },
-  { value: 'black', label: 'zwart' },
-  { value: '', label: '/' },
-];
-
-const categoryOptions = [
-  { value: 'protocol', label: 'protocol' },
-  { value: 'val', label: 'val' },
-  { value: 'worp', label: 'worp' },
-  { value: 'houdgreep', label: 'houdgreep' },
-  { value: 'wurging', label: 'wurging' },
-  { value: 'klem', label: 'klem' },
-  { value: 'kata', label: 'kata' },
-];
-
-const {data} = useTechniques()
-
-const columns: ColumnDef[] = [
-  { key: 'id', label: 'ID', type: 'readonly', className: 'id', sticky: true },
-  { key: 'name', label: 'Japanse naam', type: 'text', className: 'name' },
-  { key: 'belt', label: 'Gordel', type: 'select', options: beltOptions, className: 'belt' },
+const columns = computed<ColumnDef<Technique>[]>(() => [
+  { key: 'name', label: 'Japanse naam', search: true },
+  { key: 'belt', label: 'Gordel' },
   {
     key: 'category',
     label: 'Categorie',
-    type: 'select',
-    options: categoryOptions,
-    className: 'category',
+    options: formatEnumToOptions(Category, CategoryLabel),
   },
-  { key: 'translation', label: 'Vertaling', type: 'text', className: 'translation' },
-  { key: 'video', label: 'Video', type: 'text', className: 'video' },
-];
+  { key: 'translation', label: 'Vertaling' },
+  { key: 'video', label: 'Video' },
+  { key: 'actions', label: '', virtual: true, width: 60 },
+]);
 
-const selectedRows = ref<number[]>([]);
-const handleEmitDelete = (rowId: number[]) => {
-  selectedRows.value = rowId;
+const searchColumns = computed(() =>
+  columns.value
+    .filter(isDataColumn)
+    .filter((c) => c.search)
+    .map((c) => c.key),
+);
+
+const {
+  sort,
+  filters,
+  search,
+  result: filteredData,
+} = useTableQuery(safeData, {
+  searchKeys: searchColumns.value,
+});
+
+const onCommit = (a, b, c) => {
+  console.log(a, b, c);
 };
-const handleDelete = () => {
-  if (selectedRows.value.length <= 0) return;
-  const answer = window.confirm(
-    `Ben je zeker dat je de rij(en) ${selectedRows.value} wilt verwijderen`,
-  );
-  if (answer) {
-    for (const id of selectedRows.value) {
-      techniquesStore.removeTechnique(id);
-    }
-  }
+
+const onRemove = (a) => {
+  console.log(a);
 };
 </script>
 
 <template>
   <main id="leerlijn-page">
-    <MoleculePageHeader title="Leerlijn">
-      <template #left-actions>
-        <button
-          @click="techniquesStore.saveChanges"
-          class="warning"
-          :disabled="!techniquesStore.hasUnsavedChanges || techniquesStore.isSaving || disabled"
-        >
-          {{
-            techniquesStore.isSaving
-              ? 'Bezig...'
-              : `Opslaan${techniquesStore.changedCount > 0 ? ` (${techniquesStore.changedCount})` : ''}`
-          }}
-        </button>
-      </template>
-      <template #right-actions>
-        <button :disabled="disabled" class="success">Toevoegen</button>
-        <button
-          :disabled="userStore.userRole === 'user' || selectedRows.length <= 0"
-          class="danger"
-          @click="handleDelete"
-        >
-          Verwijderen
-        </button>
-      </template>
-    </MoleculePageHeader>
-
-    <section class="data-table-container">
-      <MoleculeDataTable
-        v-if="!techniquesStore.isLoading"
-        :columns="columns"
-        :data="techniquesStore.techniques"
-        :filter-items="techniquesStore.filterItems"
-        :active-filters="techniquesStore.activeFilters"
-        :sort-key="techniquesStore.sortKey"
-        :sort-order="techniquesStore.sortOrder"
-        :changed-coords="techniquesStore.changedCoords"
-        :search-query="techniquesStore.searchQuery"
-        @sort="techniquesStore.setSort"
-        @filter="techniquesStore.setFilter"
-        @update="techniquesStore.updateTechniqueField"
-        @search="techniquesStore.setSearch"
-        @delete="handleEmitDelete"
-      />
-      <div v-else class="loading">
-        <AtomLoader />
-      </div>
-    </section>
     <section class="data-table-container">
       <MoleculeTableActions
         v-model:search="search"
@@ -131,21 +66,14 @@ const handleDelete = () => {
         :data="safeData"
         search-placeholder="Zoek op naam, gemeente..."
       >
-        <AtomTableButton
-          v-if="isAllowedAccess(role, Role.SUPER_ADMIN)"
-          :disabled="upsert.isPending.value"
-          @click="handleDownloadClick"
-        >
-          <IconDownload :size="16" :stroke-width="2" color="secondary" />
-        </AtomTableButton>
-        <AtomTableButton
+        <!-- <AtomTableButton
           :disabled="upsert.isPending.value"
           class-name="success"
           @click="() => navigateTo('/dashboard/ledenlijst/create')"
         >
           <IconAddCross :size="16" :stroke-width="2" color="light" />
           Toevoegen
-        </AtomTableButton>
+        </AtomTableButton> -->
       </MoleculeTableActions>
 
       <MoleculeTable
@@ -156,17 +84,7 @@ const handleDelete = () => {
         resizable
         reorderable
       >
-        <template #cell-voornaam="{ row, cell, key }">
-          <AtomTableInput
-            :loading="upsert.isPending"
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-naam="{ row, cell, key }">
+        <template #cell-name="{ row, cell, key }">
           <AtomTableInput
             :row="row"
             :column="key"
@@ -175,44 +93,8 @@ const handleDelete = () => {
           />
         </template>
 
-        <template #cell-opvolging="{ row, cell, key }">
-          <AtomTableTextarea
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-lidgeld_opmerkingen="{ row, cell, key }">
-          <AtomTableTextarea
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-created_at="{ cell }">
-          <AtomTableCell :value="formatDateTime(cell)" />
-        </template>
-
-        <template #cell-updated_at="{ cell }">
-          <AtomTableCell :value="formatDateTime(cell)" />
-        </template>
-
-        <template #cell-actief="{ row, cell, key }">
-          <AtomTableCheckbox
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-vergunning="{ row, cell, key }">
+        <template #cell-translation="{ row, cell, key }">
           <AtomTableInput
-            :type="InputType.NUMBER"
             :row="row"
             :column="key"
             :value="cell"
@@ -220,131 +102,28 @@ const handleDelete = () => {
           />
         </template>
 
-        <template #cell-geslacht="{ row, cell, key }">
+        <template #cell-belt="{ row, cell, key }">
           <AtomTableSelect
             :row="row"
             :column="key"
             :value="cell"
-            :options="formatEnumToOptions(Geslacht, GeslachtLabel)"
+            :options="formatEnumToOptions(Belt, BeltLabel)"
             @commit="onCommit(row, key, $event)"
           />
         </template>
 
-        <template #cell-nationaliteit="{ row, cell, key }">
+        <template #cell-category="{ row, cell, key }">
           <AtomTableSelect
             :row="row"
             :column="key"
             :value="cell"
-            :options="countryOptions"
+            :options="formatEnumToOptions(Category, CategoryLabel)"
             @commit="onCommit(row, key, $event)"
           />
         </template>
 
-        <template #cell-graad="{ row, cell, key }">
-          <AtomTableSelect
-            :row="row"
-            :column="key"
-            :value="cell"
-            :options="formatEnumToOptions(Graad, GraadLabel)"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-straat="{ row, cell, key }">
+        <template #cell-video="{ row, cell, key }">
           <AtomTableInput
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-postcode="{ row, cell, key }">
-          <AtomTableInput
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-gemeente="{ row, cell, key }">
-          <AtomTableInput
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-gsm="{ row, cell, key }">
-          <AtomTableInput
-            :type="InputType.PHONE"
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-telefoon="{ row, cell, key }">
-          <AtomTableInput
-            :type="InputType.PHONE"
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-wedstrijd_training="{ row, cell, key }">
-          <AtomTableInput
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-emails="{ row, cell, key }">
-          <AtomTableListInput
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-dojos="{ row, cell, key }">
-          <AtomTableMultiSelect
-            :row="row"
-            :column="key"
-            :value="cell"
-            :options="formatEnumToOptions(Dojo)"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-geboorte_datum="{ row, cell, key }">
-          <AtomTableDateInput
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-gordel_behaald_op="{ row, cell, key }">
-          <AtomTableDateInput
-            :row="row"
-            :column="key"
-            :value="cell"
-            @commit="onCommit(row, key, $event)"
-          />
-        </template>
-
-        <template #cell-vergunning_geldig_tot="{ row, cell, key }">
-          <AtomTableDateInput
             :row="row"
             :column="key"
             :value="cell"
@@ -366,15 +145,16 @@ const handleDelete = () => {
 
 <style scoped lang="scss">
 #leerlijn-page {
-  margin-bottom: var(--page-margin);
+  padding: 4rem 0 calc(var(--page-margin) / 2);
+  margin-bottom: 0;
+  height: 100dvh;
 
-  .loading {
-    width: 100%;
-    height: 50vh;
-    font-size: 1.3rem;
+  .data-table-container {
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 0;
+    height: 100%;
   }
 }
 </style>
