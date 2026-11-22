@@ -1,8 +1,15 @@
 <script setup lang="ts">
 useHead({
   title: 'Judoclub Banzai',
-  meta: [{ name: 'description', content: 'My amazing site.' }],
 });
+const route = useRoute();
+
+watch(
+  () => route.fullPath,
+  (newPath) => {
+    console.log('Route changed:', newPath);
+  },
+);
 </script>
 
 <template>

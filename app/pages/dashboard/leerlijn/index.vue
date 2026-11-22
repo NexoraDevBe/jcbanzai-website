@@ -18,14 +18,22 @@ const { data, isLoading } = useTechniques();
 const safeData = computed(() => data.value ?? []);
 
 const columns = computed<ColumnDef<Technique>[]>(() => [
-  { key: 'name', label: 'Japanse naam', search: true },
-  { key: 'belt', label: 'Gordel' },
+  { key: 'name', label: 'Japanse naam', search: true, sort: true },
+  {
+    key: 'belt',
+    label: 'Gordel',
+    filter: true,
+    options: formatEnumToOptions(Belt, BeltLabel),
+    sort: true,
+  },
   {
     key: 'category',
     label: 'Categorie',
+    filter: true,
     options: formatEnumToOptions(Category, CategoryLabel),
+    sort: true,
   },
-  { key: 'translation', label: 'Vertaling' },
+  { key: 'translation', label: 'Vertaling', search: true, sort: true },
   { key: 'video', label: 'Video' },
   { key: 'actions', label: '', virtual: true, width: 60 },
 ]);

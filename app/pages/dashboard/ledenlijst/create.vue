@@ -80,18 +80,18 @@ const cancelDuplicate = () => {
 </script>
 
 <template>
-  <MoleculeConformationModal
-    v-if="showDuplicateModal"
-    title="Bestaand lid gevonden"
-    :message="
-      'Er bestaat al een lid met dezelfde naam en geboortedatum. Ben je zeker dat je ' +
-      pendingValues?.voornaam +
-      ' wilt inschrijven?'
-    "
-    @cancel="cancelDuplicate"
-    @confirm="confirmDuplicate"
-  />
   <main id="inschrijven-page">
+    <MoleculeConformationModal
+      v-if="showDuplicateModal"
+      title="Bestaand lid gevonden"
+      :message="
+        'Er bestaat al een lid met dezelfde naam en geboortedatum. Ben je zeker dat je ' +
+        pendingValues?.voornaam +
+        ' wilt inschrijven?'
+      "
+      @cancel="cancelDuplicate"
+      @confirm="confirmDuplicate"
+    />
     <h1>Nieuw lid inschrijven</h1>
 
     <p v-if="success" class="success-message">{{ success }}</p>

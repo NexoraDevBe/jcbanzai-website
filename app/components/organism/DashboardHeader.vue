@@ -1,18 +1,12 @@
 <script setup lang="ts">
 import { useAuth } from '~/composables/auth/useAuth';
 
-const dashboardItems = [
-  { to: '/dashboard', label: 'Overzicht' },
-  { to: '/dashboard/ledenlijst', label: 'Ledenlijst' },
-  { to: '/dashboard/leerlijn', label: 'Leerlijn' },
-  { to: '/dashboard/planning', label: 'Planning' },
-  { to: '/dashboard/nieuws', label: 'Nieuws' },
-];
-
 const route = useRoute();
-const dashboardpath = computed(() => route.path.split('/')[1]);
+const dashboardpath = computed(() => route.path.split('/')[2]);
 const authpath = computed(() => route.path === '/dashboard/auth');
 const { authUser } = useAuth();
+
+if (!authUser) navigateTo('/');
 </script>
 
 <template>
@@ -27,31 +21,51 @@ const { authUser } = useAuth();
       <div class="navigation">
         <ul class="nav-list">
           <li>
-            <NuxtLink to="/dashboard" class="nav-link">
+            <NuxtLink
+              to="/dashboard"
+              class="nav-link"
+              :class="{ active: dashboardpath === undefined }"
+            >
               <IconDashboard />
               <span class="nav-label">Overzicht</span>
             </NuxtLink>
           </li>
           <li>
-            <NuxtLink to="/dashboard/ledenlijst" class="nav-link">
+            <a
+              class="nav-link"
+              :class="{ active: dashboardpath === 'ledenlijst' }"
+              @click="() => navigateTo('/dashboard/ledenlijst')"
+            >
               <IconMembers />
               <span class="nav-label">Leden</span>
-            </NuxtLink>
+            </a>
           </li>
           <li>
-            <NuxtLink to="/dashboard/leerlijn" class="nav-link">
+            <NuxtLink
+              to="/dashboard/leerlijn"
+              class="nav-link"
+              :class="{ active: dashboardpath === 'leerlijn' }"
+            >
               <IconAcademicCap />
               <span class="nav-label">Leerlijn</span>
             </NuxtLink>
           </li>
           <li>
-            <NuxtLink to="/dashboard/planning" class="nav-link">
+            <NuxtLink
+              to="/dashboard/planning"
+              class="nav-link"
+              :class="{ active: dashboardpath === 'planning' }"
+            >
               <IconCalendar />
               <span class="nav-label">Planning</span>
             </NuxtLink>
           </li>
           <li>
-            <NuxtLink to="/dashboard/nieuws" class="nav-link">
+            <NuxtLink
+              to="/dashboard/nieuws"
+              class="nav-link"
+              :class="{ active: dashboardpath === 'nieuws' }"
+            >
               <IconNews />
               <span class="nav-label">Nieuws</span>
             </NuxtLink>
@@ -59,9 +73,9 @@ const { authUser } = useAuth();
         </ul>
       </div>
       <div class="logout">
-        <a v-if="authUser" class="nav-link" @click="logout"
-          ><IconLogout />
-          <span class="nav-label">Logout</span>
+        <a v-if="authUser" class="nav-link" @click="logout">
+          <IconLogout />
+          <span class="nav-label">Uitloggen</span>
         </a>
       </div>
     </nav>
@@ -80,7 +94,7 @@ const { authUser } = useAuth();
   padding: 0.5rem;
   background: var(--secondary-20);
   border-radius: 0.5rem;
-  border: 1px solid var(--secondary-40);
+  border: 1px solid var(--secondary-30);
 }
 
 header {
@@ -111,6 +125,14 @@ header {
       }
 
       &:hover {
+        gap: 0.5rem;
+
+        .nav-label {
+          max-width: 150px;
+        }
+      }
+
+      &.active {
         gap: 0.5rem;
 
         .nav-label {
