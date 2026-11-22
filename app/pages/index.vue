@@ -80,8 +80,8 @@ const posts = computed<News[]>(() => {
           </AtomCallToAction>
         </div>
       </div>
-      <div class="alert-container">
-        <MoleculeAlertCard v-if="posts" v-for="p in posts" :post="p" />
+      <div v-if="posts" class="alert-container">
+        <MoleculeAlertCard v-for="p in posts" :key="p.id" :post="p" />
       </div>
     </section>
     <section class="intro">

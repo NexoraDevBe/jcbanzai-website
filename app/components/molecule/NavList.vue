@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useAuth } from '~/composables/auth/useAuth';
 
 interface NavItem {
   to: string;
@@ -16,18 +15,12 @@ interface Props {
 const props = defineProps<Props>();
 
 const visibleItems = computed(() => props.items.filter((item) => !item.locked));
-const route = useRoute();
-const path = computed(() => route.path.split('/')[1]);
-const { authUser, logout } = useAuth();
 </script>
 
 <template>
   <ul class="nav-list">
     <li v-for="item in visibleItems" :key="item.to">
       <AtomNavLink :to="item.to" :label="item.label" :external="item.external" />
-    </li>
-    <li v-if="authUser && path === 'dashboard'" @click="logout">
-      <span class="logout"> uitloggen </span>
     </li>
   </ul>
 </template>

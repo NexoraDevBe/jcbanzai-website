@@ -6,6 +6,5 @@ useHead({
 </script>
 
 <template>
-  <OrganismAppHeader />
   <NuxtLayout />
 </template>

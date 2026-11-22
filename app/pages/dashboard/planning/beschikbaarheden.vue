@@ -97,7 +97,7 @@ const columns = computed<ColumnDef<Planning>[]>(() => [
 </script>
 
 <template>
-  <main id="beschikbaar-page">
+  <main id="beschikbaar-page" class="dashboard-page">
     <section class="data-table-container">
       <MoleculeTableActions :columns="columns" :data="[]" hide-filter hide-search hide-sort>
         <template #left>
@@ -165,18 +165,4 @@ const columns = computed<ColumnDef<Planning>[]>(() => [
   </main>
 </template>
 
-<style scoped lang="scss">
-#beschikbaar-page {
-  padding: 4rem 0 calc(var(--page-margin) / 2);
-  margin-bottom: 0;
-  height: 100dvh;
-
-  .data-table-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    min-height: 0;
-    height: 100%;
-  }
-}
-</style>
+<style scoped lang="scss"></style>

@@ -94,7 +94,7 @@ const setCreateMonth = (year: number, month: number) => {
 </script>
 
 <template>
-  <main id="planning-page">
+  <main id="planning-page" class="dashboard-page">
     <section class="data-table-container">
       <MoleculeTableActions :columns="columns" :data="[]" hide-filter hide-search hide-sort>
         <template #left>
@@ -181,18 +181,4 @@ const setCreateMonth = (year: number, month: number) => {
   </main>
 </template>
 
-<style scoped lang="scss">
-#planning-page {
-  padding: 4rem 0 calc(var(--page-margin) / 2);
-  margin-bottom: 0;
-  height: 100dvh;
-
-  .data-table-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    min-height: 0;
-    height: 100%;
-  }
-}
-</style>
+<style scoped lang="scss"></style>

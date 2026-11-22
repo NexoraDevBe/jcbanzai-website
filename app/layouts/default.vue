@@ -1,4 +1,5 @@
 <template>
+  <OrganismDefaultHeader />
   <NuxtPage />
   <OrganismAppFooter />
   <AtomCursorFollow />

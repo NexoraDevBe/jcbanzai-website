@@ -54,13 +54,13 @@ const handleDelete = async () => {
 </script>
 
 <template>
-  <main id="newsposts-page">
+  <main id="newsposts-page" class="dashboard-page">
     <MoleculePageHeader title="Nieuws posts">
       <template #left-actions>
         <button
-          @click="newsStore.saveChanges"
           class="warning"
           :disabled="!newsStore.hasUnsavedChanges || newsStore.isSaving || disabled"
+          @click="newsStore.saveChanges"
         >
           {{
             newsStore.isSaving
@@ -113,24 +113,11 @@ const handleDelete = async () => {
         @update="newsStore.updateNewspostField"
         @delete="handleEmitDelete"
       />
-      <div class="loading" v-else>
+      <div v-else class="loading">
         <AtomLoader />
       </div>
     </section>
   </main>
 </template>
 
-<style scoped lang="scss">
-#newsposts-page {
-  margin-bottom: var(--page-margin);
-
-  .loading {
-    width: 100%;
-    height: 50vh;
-    font-size: 1.3rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-}
-</style>
+<style scoped lang="scss"></style>

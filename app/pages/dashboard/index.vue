@@ -25,7 +25,7 @@ const changeNewMembersMode = () => {
 </script>
 
 <template>
-  <main id="dashboard-page">
+  <main id="dashboard-page" class="dashboard-page">
     <h1>Dashboard overzicht</h1>
     <section>
       <MoleculeGraphCard
@@ -43,6 +43,7 @@ const changeNewMembersMode = () => {
 #dashboard-page {
   h1 {
     font-size: 3rem;
+    margin: 0 0 1rem 0;
   }
 
   section {

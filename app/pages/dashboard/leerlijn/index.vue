@@ -56,7 +56,7 @@ const onRemove = (a) => {
 </script>
 
 <template>
-  <main id="leerlijn-page">
+  <main id="leerlijn-page" class="dashboard-page">
     <section class="data-table-container">
       <MoleculeTableActions
         v-model:search="search"
@@ -143,18 +143,4 @@ const onRemove = (a) => {
   </main>
 </template>
 
-<style scoped lang="scss">
-#leerlijn-page {
-  padding: 4rem 0 calc(var(--page-margin) / 2);
-  margin-bottom: 0;
-  height: 100dvh;
-
-  .data-table-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    min-height: 0;
-    height: 100%;
-  }
-}
-</style>
+<style scoped lang="scss"></style>

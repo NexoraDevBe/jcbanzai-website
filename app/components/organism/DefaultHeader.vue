@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { useUserStore } from '~/stores/user';
+import { useAuth } from '~/composables/auth/useAuth';
 
-const store = useUserStore();
-const userRole = computed(() => store.userRole);
+const { authUser } = useAuth();
 
 const navigationItems = computed(() => [
-  { to: '/dashboard', label: 'Dashboard', locked: userRole.value === '' },
+  { to: '/dashboard', label: 'Dashboard', locked: !authUser.value },
   { to: '/', label: 'Home' },
   { to: '/starten', label: 'Starten?' },
   { to: '/trainingen', label: 'Trainingen' },
@@ -16,20 +15,9 @@ const navigationItems = computed(() => [
   { to: 'https://banzai.inker-shops.com/', label: 'Webshop', external: true },
 ]);
 
-const dashboardItems = [
-  { to: '/', label: 'Website' },
-  { to: '/dashboard', label: 'Overzicht' },
-  { to: '/dashboard/ledenlijst', label: 'Ledenlijst' },
-  { to: '/dashboard/leerlijn', label: 'Leerlijn' },
-  { to: '/dashboard/planning', label: 'Planning' },
-  { to: '/dashboard/nieuws', label: 'Nieuws' },
-];
-
 const state = ref<boolean>(false);
 const hasInteracted = ref<boolean>(false);
 const route = useRoute();
-const dashboardpath = computed(() => route.path.split('/')[1]);
-const authpath = computed(() => route.path === '/dashboard/auth');
 
 watch(
   () => route.path,
@@ -48,11 +36,7 @@ const toggle = () => {
 <template>
   <header>
     <nav :class="{ 'nav-open': state }">
-      <MoleculeNavList v-if="!authpath && dashboardpath === 'dashboard'" :items="dashboardItems" />
-      <MoleculeNavList
-        v-else-if="!authpath && dashboardpath !== 'dashboard'"
-        :items="navigationItems"
-      />
+      <MoleculeNavList :items="navigationItems" />
     </nav>
     <AtomBurgerMenu :is-open="state" :has-interacted="hasInteracted" @toggle="toggle" />
   </header>
@@ -63,9 +47,7 @@ header {
   font-family: 'Rokkitt';
   position: fixed;
   inset: 0;
-  width: 100vw;
   width: 100dvw;
-  height: 100vh;
   height: 100dvh;
   margin: 0;
   z-index: 1000;
