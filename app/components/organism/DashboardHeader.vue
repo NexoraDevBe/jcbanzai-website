@@ -74,7 +74,7 @@ if (!authUser) navigateTo('/');
       </div>
       <div class="logout">
         <a v-if="authUser" class="nav-link" @click="logout">
-          <IconLogout />
+          <IconLogout color="accent"/>
           <span class="nav-label">Uitloggen</span>
         </a>
       </div>
@@ -83,6 +83,7 @@ if (!authUser) navigateTo('/');
 </template>
 
 <style scoped lang="scss">
+
 @mixin nav-style {
   display: flex;
   justify-content: center;
@@ -92,25 +93,36 @@ if (!authUser) navigateTo('/');
   height: fit-content;
   margin: 0;
   padding: 0.5rem;
-  background: var(--secondary-20);
+  background: var(--secondary-10);
   border-radius: 0.5rem;
-  border: 1px solid var(--secondary-30);
+  border: 1px solid var(--secondary-20);
+  backdrop-filter: blur(4px);
+  pointer-events: all;
 }
 
 header {
   width: 100dvw;
   margin: 0;
   padding: 1rem var(--page-margin) 0;
+  position: relative;
+  min-height: 3.5rem;
 
   nav {
+    inset: 0;
+    position: fixed;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+    height: 100dvh;
+    padding: 1rem var(--page-margin);
+    z-index: 1000;
+    pointer-events: none;
 
     .nav-link {
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 0rem;
+      gap: 0;
       text-decoration: none;
       font-weight: 400;
       transition: gap 0.2s ease-in-out;
@@ -124,31 +136,31 @@ header {
         transition: max-width 0.3s ease-in-out;
       }
 
-      &:hover {
-        gap: 0.5rem;
-
-        .nav-label {
-          max-width: 150px;
-        }
-      }
-
       &.active {
-        gap: 0.5rem;
-
-        .nav-label {
-          max-width: 150px;
+        ::after {
+          position: absolute;
+          display: block;
+          inset: -0.25rem;
+          background: var(--accent-50);
+          border-radius: 0.5rem;
+          content: "";
+          z-index: -1;
         }
       }
     }
 
     .website {
+      order: 1;
       justify-self: flex-start;
       @include nav-style;
     }
 
     .navigation {
+      order: 3;
+      grid-column: span 2;
       display: flex;
       justify-content: center;
+      align-self: flex-end;
 
       .nav-list {
         list-style-type: none;
@@ -157,9 +169,55 @@ header {
     }
 
     .logout {
+      order: 2;
       justify-self: flex-end;
       @include nav-style;
     }
   }
 }
+
+@media screen and (width >= 48rem) {
+  header {
+    nav {
+      grid-template-columns: repeat(3, 1fr);
+      height: fit-content;
+
+      .nav-link {
+        &:hover {
+          gap: 0.5rem;
+
+          .nav-label {
+            max-width: 150px;
+          }
+        }
+
+        &.active {
+          gap: 0.5rem;
+
+          ::after {
+            inset: -0.25rem -0.5rem;
+          }
+
+          .nav-label {
+            max-width: 150px;
+          }
+        }
+      }
+
+      .navigation {
+        order: 2;
+        grid-column: span 1;
+
+        .nav-list {
+          padding: 0.5rem 0.75rem;
+        }
+      }
+
+      .logout {
+        order: 3;
+      }
+    }
+  }
+}
+
 </style>
