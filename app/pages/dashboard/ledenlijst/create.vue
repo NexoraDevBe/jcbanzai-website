@@ -61,9 +61,6 @@ const onSubmit = handleSubmit(
 
     upsertMember(data);
   },
-  (data) => {
-    console.log('invalid', data);
-  },
 );
 
 const confirmDuplicate = () => {
@@ -106,6 +103,7 @@ const cancelDuplicate = () => {
             v-bind="voornaamAttrs"
             type="text"
             :class="{ error: errors.voornaam }"
+            required
           />
           <span v-if="errors.voornaam" class="error-text">{{ errors.voornaam }}</span>
         </div>
@@ -118,6 +116,7 @@ const cancelDuplicate = () => {
             v-bind="naamAttrs"
             type="text"
             :class="{ error: errors.naam }"
+            required
           />
           <span v-if="errors.naam" class="error-text">{{ errors.naam }}</span>
         </div>
@@ -129,6 +128,7 @@ const cancelDuplicate = () => {
             v-model="geslacht"
             v-bind="geslachtAttrs"
             :class="{ error: errors.geslacht }"
+            required
           >
             <option value="M">Man</option>
             <option value="V">Vrouw</option>
@@ -144,6 +144,7 @@ const cancelDuplicate = () => {
             v-bind="geboorteDatumAttrs"
             type="date"
             :class="{ error: errors.geboorte_datum }"
+            required
           />
           <span v-if="errors.geboorte_datum" class="error-text">{{ errors.geboorte_datum }}</span>
         </div>
@@ -155,6 +156,7 @@ const cancelDuplicate = () => {
             v-model="nationaliteit"
             v-bind="nationaliteitAttrs"
             :class="{ error: errors.nationaliteit }"
+            required
           >
             <option v-for="(c, key) in countries" :key="key" :value="key">
               {{ c.native }}
@@ -171,6 +173,7 @@ const cancelDuplicate = () => {
             v-bind="straatAttrs"
             type="text"
             :class="{ error: errors.straat }"
+            required
           />
           <span v-if="errors.straat" class="error-text">{{ errors.straat }}</span>
         </div>
@@ -183,6 +186,7 @@ const cancelDuplicate = () => {
             v-bind="postcodeAttrs"
             type="text"
             :class="{ error: errors.postcode }"
+            required
           />
           <span v-if="errors.postcode" class="error-text">{{ errors.postcode }}</span>
         </div>
@@ -195,6 +199,7 @@ const cancelDuplicate = () => {
             v-bind="gemeenteAttrs"
             type="text"
             :class="{ error: errors.gemeente }"
+            required
           />
           <span v-if="errors.gemeente" class="error-text">{{ errors.gemeente }}</span>
         </div>
@@ -207,6 +212,7 @@ const cancelDuplicate = () => {
             v-bind="emailsAttrs"
             type="email"
             :class="{ error: errors.emails }"
+            required
           />
           <span v-if="errors.emails" class="error-text">{{ errors.emails }}</span>
         </div>
@@ -231,6 +237,7 @@ const cancelDuplicate = () => {
             v-bind="gsmAttrs"
             type="tel"
             :class="{ error: errors.gsm }"
+            required
           />
           <span v-if="errors.gsm" class="error-text">{{ errors.gsm }}</span>
         </div>
@@ -310,10 +317,7 @@ const cancelDuplicate = () => {
         </div>
 
         <div class="form-item">
-          <button type="submit" class="btn warning" @click="stayOnPage = true">
-            Opslaan en blijven
-          </button>
-          <button type="submit" class="btn success" @click="stayOnPage = false">Opslaan</button>
+          <button type="submit" class="form-btn success" @click="stayOnPage = false">Opslaan</button>
         </div>
       </form>
     </section>
@@ -323,8 +327,9 @@ const cancelDuplicate = () => {
 <style scoped lang="scss">
 #inschrijven-page {
   section {
-    padding: var(--page-margin);
-    max-width: 80rem;
+    padding: calc(var(--page-margin) / 2);
+    padding-bottom: 4rem;
+    max-width: 100rem;
     margin: 0 auto;
 
     form {
@@ -400,7 +405,7 @@ const cancelDuplicate = () => {
 
       form {
         display: grid;
-        grid-template-columns: repeat(2, minmax(40%, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem;
 
         .form-item {
@@ -412,7 +417,7 @@ const cancelDuplicate = () => {
         }
 
         .full {
-          grid-column: 1/3;
+          grid-column: span 2;
         }
 
         textarea {
@@ -432,8 +437,8 @@ const cancelDuplicate = () => {
 
       form {
         display: grid;
-        grid-template-columns: repeat(2, minmax(40%, 1fr));
-        gap: 2rem;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
       }
     }
   }
