@@ -14,6 +14,7 @@ import { Role } from '~/utils/enums/roles';
 
 definePageMeta({
   middleware: 'auth',
+  requiredRole: Role.USER,
   layout: 'dashboard',
 });
 
@@ -281,7 +282,7 @@ const hasAdmin = ref<boolean>(isAllowedAccess(role.value, Role.ADMIN));
             :row="row"
             :column="key"
             :value="cell"
-            :editable="hasSuperAdmin"
+            :editable="hasAdmin"
             :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />

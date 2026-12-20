@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { useAuth } from '~/composables/auth/useAuth';
+import { Role } from '~/utils/enums/roles';
 
 const route = useRoute();
 const dashboardpath = computed(() => route.path.split('/')[2]);
 const authpath = computed(() => route.path === '/dashboard/auth');
-const { authUser, logout } = useAuth();
+const { authUser, logout, role } = useAuth();
+const hasUser = ref<boolean>(isAllowedAccess(role.value, Role.USER));
 
 if (!authUser) navigateTo('/');
 </script>
@@ -30,7 +32,7 @@ if (!authUser) navigateTo('/');
               <span class="nav-label">Overzicht</span>
             </NuxtLink>
           </li>
-          <li>
+          <li v-if="hasUser">
             <a
               class="nav-link"
               :class="{ active: dashboardpath === 'ledenlijst' }"
