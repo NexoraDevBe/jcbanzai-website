@@ -212,6 +212,9 @@ const onRemove = (id: number) => {
     onSettled: cancelLoading,
   });
 };
+
+const hasSuperAdmin = ref<boolean>(isAllowedAccess(role.value, Role.SUPER_ADMIN));
+const hasAdmin = ref<boolean>(isAllowedAccess(role.value, Role.ADMIN));
 </script>
 
 <template>
@@ -226,13 +229,14 @@ const onRemove = (id: number) => {
         search-placeholder="Zoek op naam, gemeente..."
       >
         <AtomTableButton
-          v-if="isAllowedAccess(role, Role.SUPER_ADMIN)"
+          v-if="hasSuperAdmin"
           :disabled="upsert.isPending.value"
           @click="handleDownloadClick"
         >
           <IconDownload :size="16" :stroke-width="2" color="secondary" />
         </AtomTableButton>
         <AtomTableButton
+          v-if="hasAdmin"
           :disabled="upsert.isPending.value"
           class-name="success"
           @click="() => navigateTo('/dashboard/ledenlijst/create')"
@@ -255,6 +259,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -264,6 +270,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -273,6 +281,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -282,6 +292,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -299,6 +311,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -309,6 +323,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -319,6 +335,8 @@ const onRemove = (id: number) => {
             :column="key"
             :value="cell"
             :options="formatEnumToOptions(Geslacht, GeslachtLabel)"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -329,6 +347,8 @@ const onRemove = (id: number) => {
             :column="key"
             :value="cell"
             :options="countryOptions"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -339,6 +359,8 @@ const onRemove = (id: number) => {
             :column="key"
             :value="cell"
             :options="formatEnumToOptions(Graad, GraadLabel)"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -348,6 +370,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -357,6 +381,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -366,6 +392,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -376,6 +404,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -386,6 +416,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -395,6 +427,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -404,6 +438,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -414,6 +450,8 @@ const onRemove = (id: number) => {
             :column="key"
             :value="cell"
             :options="formatEnumToOptions(Dojo)"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -423,6 +461,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -432,6 +472,8 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
@@ -441,12 +483,15 @@ const onRemove = (id: number) => {
             :row="row"
             :column="key"
             :value="cell"
+            :editable="hasSuperAdmin"
+            :visible="hasAdmin"
             @commit="onCommit(row, key, $event)"
           />
         </template>
 
         <template #cell-actions="{ row, key }">
           <AtomTableDeleteButton
+            v-if="hasSuperAdmin"
             :row="{ ...row, actions: key }"
             :column="key"
             @delete="onRemove(row.id)"

@@ -2,25 +2,36 @@
 export type Option<V> = { label: string; value: V };
 export type Options<V> = Option<V>[];
 
-const props = defineProps<{
-  row: T;
-  column: keyof T;
-  value: V[];
-  options: Options<V>;
-  custom?: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    row: T;
+    column: keyof T;
+    value: V[];
+    options: Options<V>;
+    custom?: boolean;
+    editable?: boolean;
+    visible?: boolean;
+  }>(),
+  {
+    editable: true,
+    visible: true,
+  },
+);
+
 const emit = defineEmits<{ commit: [V[]] }>();
 const { isEditing, startEdit, cancelEdit, startLoading, isLoading } = useEditableCell<T>();
 const editing = computed(() => isEditing(props.row, props.column));
 const loading = computed(() => isLoading(props.row, props.column));
 
 const localValue = ref<V[]>([...props.value]);
-const localLabel = computed(() =>
-  props.options
+const localLabel = computed(() => {
+  if (!props.visible) return '••••••';
+
+  return props.options
     .filter((o) => props.value.includes(o.value))
     .map((o) => o.label)
-    .join(', '),
-);
+    .join(', ');
+});
 
 const rootRef = ref<HTMLElement | null>(null);
 const listRef = ref<HTMLElement | null>(null);
@@ -63,6 +74,12 @@ const handleCommit = () => {
   emit('commit', localValue.value as V[]);
   cancelEdit();
 };
+const handleStartEdit = () => {
+  if (!props.editable) return;
+
+  localValue.value = [...props.value];
+  startEdit(props.row, props.column);
+};
 </script>
 
 <template>
@@ -70,13 +87,19 @@ const handleCommit = () => {
     <AtomTableCell
       class-name="badge-wrapper"
       :class="editing ? 'fake-input' : ''"
-      @click="startEdit(row, column)"
+      @click="handleStartEdit"
     >
       <slot :value="localValue">
         <span>{{ localLabel }}</span>
       </slot>
     </AtomTableCell>
-    <ul v-if="editing" ref="listRef" class="dmsans-500" :class="dropUp ? 'above' : 'below'">
+
+    <ul
+      v-if="editing && editable"
+      ref="listRef"
+      class="dmsans-500"
+      :class="dropUp ? 'above' : 'below'"
+    >
       <li v-for="option in props.options" :key="option.value">
         <label :for="option.value.toString()">
           <input

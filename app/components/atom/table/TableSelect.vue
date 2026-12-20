@@ -2,21 +2,32 @@
 export type Option = { label: string; value: string };
 export type Options = Option[];
 
-const props = defineProps<{
-  row: T;
-  column: keyof T;
-  value: string | number;
-  options: Options;
-}>();
+const props = withDefaults(
+  defineProps<{
+    row: T;
+    column: keyof T;
+    value: string | number;
+    options: Options;
+    editable?: boolean;
+    visible?: boolean;
+  }>(),
+  {
+    editable: true,
+    visible: true,
+  },
+);
+
 const emit = defineEmits<{ commit: [string | number] }>();
 
 const { isEditing, startEdit, cancelEdit, startLoading, isLoading } = useEditableCell<T>();
 const editing = computed(() => isEditing(props.row, props.column));
 const loading = computed(() => isLoading(props.row, props.column));
 const localValue = ref(props.value);
-const localLabel = computed(
-  () => props.options.find((o) => o.value === localValue.value)?.label ?? String(localValue.value),
-);
+const localLabel = computed(() => {
+  if (!props.visible) return '••••••';
+
+  return props.options.find((o) => o.value === localValue.value)?.label ?? String(localValue.value);
+});
 
 const rootRef = ref<HTMLElement | null>(null);
 const listRef = ref<HTMLElement | null>(null);
@@ -60,25 +71,36 @@ const handleCommit = () => {
   emit('commit', localValue.value);
   cancelEdit();
 };
+const handleStartEdit = () => {
+  if (!props.editable) return;
+
+  localValue.value = props.value;
+  startEdit(props.row, props.column);
+};
 </script>
 
 <template>
   <div ref="rootRef">
     <AtomTableCell
       :value="localLabel"
-      @click="startEdit(row, column)"
       :class="editing ? 'fake-input' : ''"
+      @click="handleStartEdit"
     />
-    <ul v-if="editing" ref="listRef" class="dmsans-500" :class="dropUp ? 'above' : 'below'">
+    <ul
+      v-if="editing && editable"
+      ref="listRef"
+      class="dmsans-500"
+      :class="dropUp ? 'above' : 'below'"
+    >
       <li v-for="option in props.options" :key="option.value">
         <label :for="option.value.toString()">
           <input
             :id="option.value.toString()"
+            v-model="localValue"
             type="radio"
             :value="option.value"
             :name="column.toString()"
             :checked="option.value === localValue"
-            v-model="localValue"
           />
           {{ option.label }}
         </label>

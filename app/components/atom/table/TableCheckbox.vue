@@ -1,9 +1,17 @@
 <script setup lang="ts" generic="T extends { id: string | number }">
-const props = defineProps<{
-  row: T;
-  column: keyof T;
-  value: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    row: T;
+    column: keyof T;
+    value: boolean;
+    editable?: boolean;
+    visible?: boolean;
+  }>(),
+  {
+    editable: true,
+    visible: true,
+  },
+);
 
 const emit = defineEmits<{
   commit: [boolean];
@@ -14,6 +22,8 @@ const loading = computed(() => isLoading(props.row, props.column));
 const localValue = ref<boolean>(props.value);
 
 const handleCommit = () => {
+  if (!props.editable) return;
+
   startLoading(props.row, props.column);
   emit('commit', localValue.value);
   cancelEdit();
@@ -22,8 +32,19 @@ const handleCommit = () => {
 
 <template>
   <div class="checkbox-container">
-    <input class="dmsans-500" v-model="localValue" type="checkbox" @change="handleCommit" />
+    <template v-if="visible">
+      <input
+        v-model="localValue"
+        class="dmsans-500"
+        type="checkbox"
+        :disabled="!editable"
+        @change="handleCommit"
+      />
+    </template>
+
+    <span v-else>••••••</span>
   </div>
+
   <div v-show="loading" class="loadingState" />
 </template>
 

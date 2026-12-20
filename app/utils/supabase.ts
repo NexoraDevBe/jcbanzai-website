@@ -1058,8 +1058,6 @@ const updateNewspost = async (newspost: News) => {
 const deleteNewspost = async (id: number) => {
   const { data, error } = await getSupabaseClient().from('News').delete().eq('id', id);
 
-  console.log(id);
-
   if (error) {
     consoleErr('Error details:', error.message);
     consoleErr('Error hint:', error.hint);

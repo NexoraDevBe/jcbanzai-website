@@ -1,20 +1,31 @@
 <script setup lang="ts" generic="T extends { id: string | number }">
 import { vFocus } from '~/directives/vFocus';
 
-const props = defineProps<{
-  row: T;
-  column: keyof T;
-  value: string | number;
-  className?: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    row: T;
+    column: keyof T;
+    value: string | number;
+    className?: string;
+    editable?: boolean;
+    visible?: boolean;
+  }>(),
+  {
+    className: '',
+    editable: true,
+    visible: true,
+  },
+);
 
 const emit = defineEmits<{
   commit: [string | number];
 }>();
 
 const { isEditing, startEdit, cancelEdit, startLoading, isLoading } = useEditableCell<T>();
+
 const editing = computed(() => isEditing(props.row, props.column));
 const loading = computed(() => isLoading(props.row, props.column));
+
 const localValue = ref(props.value);
 
 const rootRef = ref<HTMLElement | null>(null);
@@ -64,6 +75,13 @@ const handleCommit = () => {
   emit('commit', localValue.value);
   cancelEdit();
 };
+
+const handleStartEdit = () => {
+  if (!props.editable) return;
+
+  localValue.value = props.value;
+  startEdit(props.row, props.column);
+};
 </script>
 
 <template>
@@ -77,12 +95,13 @@ const handleCommit = () => {
       <button class="close" @click="handleCancel">
         <IconClose :size="10" :stroke-width="3" />
       </button>
-      <textarea class="dmsans-500" v-model="localValue" @keydown="handleKeydown" v-focus />
+      <textarea v-model="localValue" v-focus class="dmsans-500" @keydown="handleKeydown" />
       <button class="save" @click="handleCommit">Opslaan</button>
     </div>
     <AtomTableCell
-      :value="localValue ? localValue.toString() : ''"
-      @click="startEdit(row, column)"
+      :value="visible ? (value?.toString() ?? '') : '••••••••'"
+      :class="[props.className, { 'cursor-pointer': editable }]"
+      @click="handleStartEdit"
     />
     <div v-if="loading" class="loadingState" />
   </div>

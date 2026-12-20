@@ -4,7 +4,7 @@ import { useAuth } from '~/composables/auth/useAuth';
 const route = useRoute();
 const dashboardpath = computed(() => route.path.split('/')[2]);
 const authpath = computed(() => route.path === '/dashboard/auth');
-const { authUser } = useAuth();
+const { authUser, logout } = useAuth();
 
 if (!authUser) navigateTo('/');
 </script>
@@ -74,7 +74,7 @@ if (!authUser) navigateTo('/');
       </div>
       <div class="logout">
         <a v-if="authUser" class="nav-link" @click="logout">
-          <IconLogout color="accent"/>
+          <IconLogout color="accent" />
           <span class="nav-label">Uitloggen</span>
         </a>
       </div>
@@ -83,7 +83,6 @@ if (!authUser) navigateTo('/');
 </template>
 
 <style scoped lang="scss">
-
 @mixin nav-style {
   display: flex;
   justify-content: center;
@@ -143,7 +142,7 @@ header {
           inset: -0.25rem;
           background: var(--accent-50);
           border-radius: 0.5rem;
-          content: "";
+          content: '';
           z-index: -1;
         }
       }
@@ -219,5 +218,4 @@ header {
     }
   }
 }
-
 </style>

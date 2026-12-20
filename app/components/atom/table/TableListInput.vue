@@ -1,16 +1,27 @@
 <script setup lang="ts" generic="T extends { id: string | number }">
 import { vFocus } from '~/directives/vFocus';
-import type { InputType } from '~/utils/enums/inputs';
+import { InputType } from '~/utils/enums/inputs';
 import { formatByType } from '~/utils/inputs/formatter';
 import { validateByType } from '~/utils/inputs/validator';
 
-const props = defineProps<{
-  row: T;
-  column: keyof T;
-  value: string[];
-  type?: InputType;
-  className?: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    row: T;
+    column: keyof T;
+    value: string[];
+    type?: InputType;
+    className?: string;
+    editable?: boolean;
+    visible?: boolean;
+  }>(),
+  {
+    type: InputType.TEXT,
+    className: '',
+    editable: true,
+    visible: true,
+  },
+);
+
 const emit = defineEmits<{
   commit: [string[]];
 }>();
@@ -102,12 +113,22 @@ const handleCommit = () => {
   emit('commit', localValue.value);
   cancelEdit();
 };
+
+const handleStartEdit = () => {
+  if (!props.editable) return;
+
+  localValue.value = [...props.value];
+  draft.value = '';
+  errorState.value = false;
+
+  startEdit(props.row, props.column);
+};
 </script>
 
 <template>
   <div ref="rootRef">
     <div
-      v-if="editing"
+      v-if="editing && editable"
       ref="containerRef"
       class="tags-container"
       :class="dropUp ? 'above' : 'below'"
@@ -125,18 +146,22 @@ const handleCommit = () => {
       </ul>
       <div class="add-container">
         <input
+          v-model="draft"
+          v-focus
           class="dmsans-500"
           :class="{ error: errorState }"
-          v-model="draft"
           type="text"
           placeholder="Toevoegen…"
           @keydown="handleKeydown"
-          v-focus
         />
         <button class="save" @click="handleCommit">Opslaan</button>
       </div>
     </div>
-    <AtomTableCell :value="value" @click="startEdit(row, column)" :class="props.className" />
+    <AtomTableCell
+      :value="visible ? value.join(', ') : '••••••'"
+      :class="props.className"
+      @click="handleStartEdit"
+    />
     <div v-if="loading" class="loadingState" />
   </div>
 </template>

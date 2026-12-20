@@ -1,14 +1,27 @@
 <script setup lang="ts" generic="T extends { id: string | number }">
 import { vFocus } from '~/directives/vFocus';
-const props = defineProps<{
-  row: T;
-  column: keyof T;
-  value: string;
-  min?: string;
-  max?: string;
-  className?: string;
-  showWeekday?: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    row: T;
+    column: keyof T;
+    value: string;
+    min?: string;
+    max?: string;
+    className?: string;
+    showWeekday?: boolean;
+    editable?: boolean;
+    visible?: boolean;
+  }>(),
+  {
+    min: undefined,
+    max: undefined,
+    editable: true,
+    visible: true,
+    className: '',
+    showWeekday: false,
+  },
+);
+
 const emit = defineEmits<{
   commit: [string];
 }>();
@@ -57,10 +70,16 @@ const handleCommit = () => {
   cancelEdit();
   errorState.value = false;
 };
+const handleStartEdit = () => {
+  if (!props.editable) return;
+
+  localValue.value = props.value;
+  startEdit(props.row, props.column);
+};
 </script>
 <template>
   <input
-    v-if="editing"
+    v-if="editing && editable"
     v-model="localValue"
     v-focus
     class="dmsans-500"
@@ -74,9 +93,9 @@ const handleCommit = () => {
   />
   <AtomTableCell
     v-else
-    :value="displayValue"
+    :value="visible ? displayValue : '••••••'"
     :class="props.className"
-    @click="startEdit(row, column)"
+    @click="handleStartEdit"
   />
   <div v-if="loading" class="loadingState" />
 </template>

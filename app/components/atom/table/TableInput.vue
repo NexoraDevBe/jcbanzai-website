@@ -4,21 +4,33 @@ import { InputType } from '~/utils/enums/inputs';
 import { formatByType } from '~/utils/inputs/formatter';
 import { validateByType } from '~/utils/inputs/validator';
 
-const props = defineProps<{
-  row: T;
-  column: keyof T;
-  value: string | number;
-  type?: InputType;
-  className?: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    row: T;
+    column: keyof T;
+    value: string | number;
+    type?: InputType;
+    className?: string;
+    editable?: boolean;
+    visible?: boolean;
+  }>(),
+  {
+    type: InputType.TEXT,
+    className: '',
+    editable: true,
+    visible: true,
+  },
+);
 
 const emit = defineEmits<{
   commit: [string | number];
 }>();
 
 const { isEditing, startEdit, cancelEdit, startLoading, isLoading } = useEditableCell<T>();
+
 const editing = computed(() => isEditing(props.row, props.column));
 const loading = computed(() => isLoading(props.row, props.column));
+
 const localValue = ref(props.value);
 const errorState = ref(false);
 
@@ -26,9 +38,11 @@ const format = (value: typeof props.value) => formatByType(props.type, value);
 const validate = (value: typeof props.value) => validateByType(props.type, value);
 
 const handleKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Enter')
+  if (event.key === 'Enter') {
     if (props.value === localValue.value) handleCancel();
     else handleCommit();
+  }
+
   if (event.key === 'Escape') handleCancel();
 };
 
@@ -54,11 +68,18 @@ const handleCommit = () => {
   cancelEdit();
   errorState.value = false;
 };
+
+const handleStartEdit = () => {
+  if (!props.editable) return;
+
+  localValue.value = props.value;
+  startEdit(props.row, props.column);
+};
 </script>
 
 <template>
   <input
-    v-if="editing"
+    v-if="editing && editable"
     v-model="localValue"
     v-focus
     class="dmsans-500"
@@ -69,9 +90,9 @@ const handleCommit = () => {
   />
   <AtomTableCell
     v-else
-    :value="value ? value.toString() : ''"
-    :class="props.className"
-    @click="startEdit(row, column)"
+    :value="visible ? (value?.toString() ?? '') : '••••••••'"
+    :class="[props.className, { 'cursor-pointer': editable }]"
+    @click="handleStartEdit"
   />
   <div v-if="loading" class="loadingState" />
 </template>
