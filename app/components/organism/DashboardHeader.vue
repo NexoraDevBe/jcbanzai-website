@@ -1,14 +1,33 @@
 <script setup lang="ts">
+import { useQueryClient } from '@tanstack/vue-query';
 import { useAuth } from '~/composables/auth/useAuth';
 import { Role } from '~/utils/enums/roles';
+import { QueryKey } from '~/utils/query/queryKey';
 
 const route = useRoute();
 const dashboardpath = computed(() => route.path.split('/')[2]);
 const authpath = computed(() => route.path === '/dashboard/auth');
 const { authUser, logout, role } = useAuth();
-const hasUser = ref<boolean>(isAllowedAccess(role.value, Role.USER));
 
-if (!authUser) navigateTo('/');
+const hasUser = computed(() => role.value != null && isAllowedAccess(role.value, Role.USER));
+
+const queryClient = useQueryClient();
+
+watchEffect(() => {
+  console.log('HEADER STATE', {
+    user: authUser.value?.id,
+    role: role.value,
+    cachedRole: queryClient.getQueryData([QueryKey.ROLE]),
+  });
+});
+
+onMounted(() => console.log('DashboardHeader mounted'));
+
+onUnmounted(() => console.log('DashboardHeader unmounted'));
+
+watchEffect(() => {
+  if (authUser.value == null) navigateTo('/dashboard/auth');
+});
 </script>
 
 <template>
